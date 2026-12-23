@@ -32,3 +32,5 @@ tb_test.v
 *.ipynb
 *.log
 *.pdf
+*.vcd
+obj_dir/

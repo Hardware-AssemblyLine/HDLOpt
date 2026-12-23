@@ -1,16 +1,16 @@
 import json
-import os
-from pathlib import Path
 import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 from hdlopt.config_manager import ConfigManager, UserConfig
+
 
 @pytest.fixture
 def temp_config_file(tmp_path):
     """Create a temporary config file."""
     config_file = tmp_path / ".hdlopt.json"
     return config_file
+
 
 @pytest.fixture
 def temp_workspace(tmp_path):
@@ -19,20 +19,23 @@ def temp_workspace(tmp_path):
     workspace.mkdir()
     return workspace
 
-def test_default_initialization(temp_config_file):
+
+def test_default_initialization(temp_config_file, monkeypatch):
     """Test ConfigManager initialization with defaults."""
-    with patch('pathlib.Path.home', return_value=temp_config_file.parent):
-        manager = ConfigManager()
-        assert manager.config_path == Path(os.getcwd()) / ".hdlopt.json"
-        assert isinstance(manager.config, UserConfig)
-        assert manager.config.simulator == "iverilog"
-        assert manager.config.parser == "native"
+    monkeypatch.chdir(temp_config_file.parent)
+    manager = ConfigManager()
+    assert manager.config_path == temp_config_file
+    assert isinstance(manager.config, UserConfig)
+    assert manager.config.simulator == UserConfig().simulator == "modelsim"
+    assert manager.config.parser == "native"
+
 
 def test_custom_config_path(temp_config_file):
     """Test ConfigManager with custom config path."""
     manager = ConfigManager(config_path=str(temp_config_file))
     assert manager.config_path == temp_config_file
     assert isinstance(manager.config, UserConfig)
+
 
 def test_save_and_load_config(temp_config_file):
     """Test saving and loading configuration."""
@@ -43,6 +46,7 @@ def test_save_and_load_config(temp_config_file):
     # Create new manager to load saved config
     new_manager = ConfigManager(config_path=str(temp_config_file))
     assert new_manager.config.simulator == "iverilog"
+
 
 def test_update_config(temp_config_file):
     """Test updating configuration values."""
@@ -58,6 +62,7 @@ def test_update_config(temp_config_file):
         assert config_data["simulator"] == "iverilog"
         assert not config_data["recursive"]
 
+
 def test_invalid_config_file(temp_config_file):
     """Test handling of invalid config file."""
     # Create invalid JSON
@@ -68,10 +73,11 @@ def test_invalid_config_file(temp_config_file):
     assert manager.config.simulator == "modelsim"
     assert manager.config.parser == "native"
 
+
 def test_ensure_directories(temp_workspace):
     """Test directory creation and example files."""
     manager = ConfigManager(config_path=str(temp_workspace / ".hdlopt.json"))
-    
+
     # Override default directories to use temp workspace
     manager.config.src_dir = str(temp_workspace / "src")
     manager.config.output_dir = str(temp_workspace / "generated")
@@ -93,6 +99,7 @@ def test_ensure_directories(temp_workspace):
     assert "module example_module" in module_content
     assert "parameter WIDTH = 8" in module_content
 
+
 def test_get_runner_config(temp_config_file):
     """Test getting configuration for HDLAnalysisRunner."""
     manager = ConfigManager(config_path=str(temp_config_file))
@@ -107,6 +114,7 @@ def test_get_runner_config(temp_config_file):
     assert config["simulator"] == "modelsim"
     assert config["verbose"] is True
 
+
 def test_unicode_handling(temp_workspace):
     """Test handling of Unicode characters in paths and content."""
     unicode_path = temp_workspace / "测试"
@@ -117,15 +125,16 @@ def test_unicode_handling(temp_workspace):
     manager.config.output_dir = str(unicode_path / "generated")
 
     src_dir, output_dir = manager.ensure_directories()
-    
+
     # Verify directories were created with Unicode names
     assert src_dir.exists()
     assert output_dir.exists()
 
     # Verify files can be read/written with Unicode content
     readme = src_dir / "README.md"
-    content = readme.read_text(encoding='utf-8')
+    content = readme.read_text(encoding="utf-8")
     assert "HDL Source Directory" in content
+
 
 def test_config_persistence_across_sessions(temp_config_file, temp_workspace):
     """Test configuration persistence across multiple sessions."""
@@ -140,6 +149,7 @@ def test_config_persistence_across_sessions(temp_config_file, temp_workspace):
     assert manager2.config.src_dir == str(temp_workspace / "custom_src")
     assert manager2.config.simulator == "iverilog"
 
+
 def test_multiple_instances(temp_config_file):
     """Test handling of multiple ConfigManager instances."""
     manager1 = ConfigManager(config_path=str(temp_config_file))
@@ -152,6 +162,7 @@ def test_multiple_instances(temp_config_file):
     manager2 = ConfigManager(config_path=str(temp_config_file))
     assert manager2.config.simulator == "iverilog"
 
+
 def test_nonexistent_config_directory(temp_workspace):
     """Test handling of nonexistent config directory."""
     deep_path = temp_workspace / "a" / "b" / "c" / ".hdlopt.json"
@@ -161,18 +172,20 @@ def test_nonexistent_config_directory(temp_workspace):
     assert deep_path.exists()
     assert deep_path.parent.exists()
 
+
 def test_directory_permissions(temp_workspace):
     """Test handling of directory permission issues."""
-    with patch('pathlib.Path.mkdir', side_effect=PermissionError):
+    with patch("pathlib.Path.mkdir", side_effect=PermissionError):
         manager = ConfigManager(config_path=str(temp_workspace / ".hdlopt.json"))
         with pytest.raises(PermissionError):
             manager.ensure_directories()
 
+
 def test_config_file_permissions(temp_config_file):
     """Test handling of config file permission issues."""
     manager = ConfigManager(config_path=str(temp_config_file))
-    
-    with patch('builtins.open', side_effect=PermissionError):
+
+    with patch("builtins.open", side_effect=PermissionError):
         # Should not raise error, should use defaults
         config = manager._load_or_create_config()
         assert isinstance(config, UserConfig)

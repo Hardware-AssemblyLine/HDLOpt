@@ -172,15 +172,18 @@ class SchematicGenerator:
 
     def _generate_vivado_schematic(self) -> Path:
         """Generate schematic using Vivado.
-        
+
         Returns:
             Path to generated schematic
-            
+
         Raises:
             subprocess.CalledProcessError: If Vivado execution fails
         """
         if not shutil.which("vivado"):
-            raise FileNotFoundError("Vivado executable not found in PATH. Please ensure Vivado is installed and its 'bin' directory is in your PATH.")
+            raise FileNotFoundError(
+                "Vivado executable not found in PATH. "
+                "Please ensure Vivado is installed and its 'bin' directory is in your PATH."
+            )
 
         # Get the component directory path
         component_dir = self._get_component_dir()
@@ -201,21 +204,26 @@ class SchematicGenerator:
             logger.debug(f"Running Vivado with script: {script_path}")
             logger.debug(f"Command: vivado -mode batch -source {script_path} -verbose")
             result = subprocess.run(
-                ["vivado", "-mode", "batch", "-source", str(script_path), '-verbose'],
+                ["vivado", "-mode", "batch", "-source", str(script_path), "-verbose"],
                 check=False,  # Don't raise error immediately
                 capture_output=True,
                 text=True,
-                shell=True
+                timeout=self.config.timeout,
+                shell=True,
             )
             logger.debug(f"Vivado output: {result.stdout}")
             logger.debug(f"Vivado error: {result.stderr}")
             if result.returncode != 0:
-                logger.warning(f"Vivado returned nonzero exit code {result.returncode}. "
-                           f"Error message: {result.stderr}")
+                logger.warning(
+                    f"Vivado returned nonzero exit code {result.returncode}. "
+                    f"Error message: {result.stderr}"
+                )
 
             # Check output path exists
             if not output_path.exists():
-                raise RuntimeError(f"Vivado completed but output not found at {output_path}")
+                raise RuntimeError(
+                    f"Vivado completed but output not found at {output_path}"
+                )
 
             return output_path
 
@@ -245,7 +253,7 @@ class SchematicGenerator:
         component_dir = self._get_component_dir()
         script_path = component_dir / f"{self.component_name}_schematic.ys"
         ys_script, dot_path = self._generate_yosys_script(script_path)
-        #self.temp_files.add(script_path)
+        # self.temp_files.add(script_path)
         logger.debug("Yosys script path: %s", script_path)
         logger.debug("Yosys script contents:\n%s", ys_script)
 
@@ -268,8 +276,14 @@ class SchematicGenerator:
             logger.debug("Yosys stderr:\n%s", result.stderr)
 
             # Get DOT file path
-            logger.debug(f"Files in dot path {dot_path}: {[x for x in os.listdir(dot_path.parent) if x.endswith('.dot')]}")
-            logger.debug(f"Files in script_path {script_path}: {[x for x in os.listdir(script_path.parent) if x.endswith('.dot')]}")
+            logger.debug(
+                f"Files in dot path {dot_path}: "
+                f"{[x for x in os.listdir(dot_path.parent) if x.endswith('.dot')]}"
+            )
+            logger.debug(
+                f"Files in script_path {script_path}: "
+                f"{[x for x in os.listdir(script_path.parent) if x.endswith('.dot')]}"
+            )
             # dot_path = script_path.parent / f"{self.component_name}_schematic.dot"
             if not dot_path.exists():
                 raise RuntimeError(f"Yosys completed but DOT not found at {dot_path}")
@@ -297,9 +311,9 @@ class SchematicGenerator:
                 "-T" + self.config.format.value,
                 "-o",
                 str(output_path),
-                str(dot_path)
+                str(dot_path),
             ]
-            """
+            r"""
             env = os.environ.copy()
             env["PATH"] = (
                 r"C:\Program Files\Graphviz\bin;" + env["PATH"]
@@ -311,11 +325,11 @@ class SchematicGenerator:
             # print(result, result.stdout, result.stderr)
             result = subprocess.run(
                 dot_cmd,
-                #env=env,  # Pass the modified environment
+                # env=env,  # Pass the modified environment
                 capture_output=True,
                 text=True,
                 check=True,
-                shell=True
+                shell=True,
             )
             logger.debug("Graphviz stdout: %s", result.stdout)
             logger.debug("Graphviz stderr: %s", result.stderr)
@@ -353,18 +367,14 @@ class SchematicGenerator:
             """
 
         except subprocess.TimeoutExpired:
-            logger.error(
-                f"Tool execution timed out after {self.config.timeout}s"
-            )
+            logger.error(f"Tool execution timed out after {self.config.timeout}s")
             raise
         except FileNotFoundError:
             raise FileNotFoundError("Yosys executable not found")
         except subprocess.CalledProcessError as e:
             logger.error(f"Tool execution failed: {str(e)}")
             if "Module not found" in str(e.stderr):
-                raise FileNotFoundError(
-                    f"Component {self.component_name} not found"
-                )
+                raise FileNotFoundError(f"Component {self.component_name} not found")
             raise
 
     def _generate_tcl_script(self) -> str:
@@ -377,9 +387,9 @@ class SchematicGenerator:
         source_files = self._collect_source_files()
 
         # Use forward slashes for TCL
-        project_dir_str = str(project_dir).replace('\\', '/')
-        source_files_str = [str(f).replace('\\', '/') for f in source_files]
-        output_path = str(self._get_schematic_path()).replace('\\', '/')
+        project_dir_str = str(project_dir).replace("\\", "/")
+        source_files_str = [str(f).replace("\\", "/") for f in source_files]
+        output_path = str(self._get_schematic_path()).replace("\\", "/")
 
         # Ensure that the project directory exists by instructing Tcl to make it.
         script = [
@@ -432,7 +442,7 @@ class SchematicGenerator:
             f"{self.component_name}_schematic"
         )  # self._get_temp_path("dot").with_suffix("")
         script.append(f"show -format dot -prefix {dot_path}")
-        #script.append(f"write_dot {dot_path}")
+        # script.append(f"write_dot {dot_path}")
 
         print("Dot path to generate DOT file at for yosys:", dot_path)
 
@@ -446,16 +456,20 @@ class SchematicGenerator:
                 return component_dir
 
         from .utils import find_component_directory
+
         component_dir = find_component_directory(self.component_name)
         if not component_dir:
-            raise FileNotFoundError(f"Component directory not found for {self.component_name}")
+            raise FileNotFoundError(
+                f"Component directory not found for {self.component_name}"
+            )
         return Path(component_dir)
 
     def _get_temp_path(self, ext: str) -> Path:
         """Get path for temporary file."""
         temp_dir = Path(tempfile.gettempdir())
         return (
-            temp_dir / f"{self.component_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.{ext}"
+            temp_dir
+            / f"{self.component_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.{ext}"
         )
 
     def _get_schematic_path(self) -> Path:
@@ -469,15 +483,15 @@ class SchematicGenerator:
         """Collect Verilog source files."""
         component_dir = self._get_component_dir()
         source_files = []
-        
+
         # Find all .v files except testbenches and temp files
         for file in component_dir.rglob("*.v"):
             if not file.name.startswith("tb_") and "work_" not in str(file):
                 source_files.append(str(file))
-        
+
         if not source_files:
             raise FileNotFoundError(f"No source files found in {component_dir}")
-            
+
         logger.debug(f"Found source files: {source_files}")
         return source_files
 
@@ -489,5 +503,5 @@ class SchematicGenerator:
                     temp_file.unlink()
             except Exception as e:
                 logger.warning(f"Failed to remove temp file {temp_file}: {str(e)}")
-        
+
         self.temp_files.clear()

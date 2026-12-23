@@ -1,7 +1,6 @@
 import re
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -273,6 +272,7 @@ def test_vivado_generation(temp_component_dir, mock_vivado):
     assert output_path.exists()
     assert output_path.stat().st_size > 0
 
+
 @pytest.mark.skipif(not shutil.which("yosys"), reason="Yosys not available")
 def test_error_handling(temp_component_dir, schematic_config, mock_yosys):
     """Test error handling for a nonexistent component (Yosys test)."""
@@ -284,26 +284,21 @@ def test_error_handling(temp_component_dir, schematic_config, mock_yosys):
 
 
 def test_timeout(temp_component_dir):
-    """Test timeout handling for Vivado."""
-    original_run = subprocess.run
+    """Exercise both discovery and timeout without a Vivado installation."""
+    config = SchematicConfig(tool=SchematicTool.VIVADO, timeout=0.1)
+    gen = SchematicGenerator("full_adder", config, base_dir=str(temp_component_dir))
+    with patch("shutil.which", return_value=None), patch("subprocess.run") as run:
+        with pytest.raises(FileNotFoundError, match="Vivado"):
+            gen.generate()
+        run.assert_not_called()
 
-    with patch("subprocess.run") as mock_run:
-
-        def side_effect(*args, **kwargs):
-            if isinstance(args[0], (list, tuple)) and "vivado" in args[0][0].lower():
-                # Simulate timeout by raising exception
-                raise subprocess.TimeoutExpired(cmd=args[0], timeout=0.1)
-            else:
-                # Pass through non-Vivado commands
-                return original_run(*args, **kwargs)
-
-        mock_run.side_effect = side_effect
-
-        config = SchematicConfig(tool=SchematicTool.VIVADO, timeout=0.1)
-        gen = SchematicGenerator("full_adder", config, base_dir=str(temp_component_dir))
-
+    with patch("shutil.which", return_value="vivado"), patch("subprocess.run") as run:
+        run.side_effect = subprocess.TimeoutExpired("vivado", config.timeout)
         with pytest.raises(subprocess.TimeoutExpired):
             gen.generate()
+        assert run.call_args.args[0][0] == "vivado"
+        assert run.call_args.kwargs["timeout"] == config.timeout
+
 
 """
 @pytest.mark.skipif(not shutil.which("yosys"), reason="Yosys not available")
