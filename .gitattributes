@@ -1,0 +1,4 @@
+# Preserve raw legacy RTL blobs. New verification sources use LF on all hosts.
+src/*.v -text
+hdlopt/scripts/verification/* text eol=lf
+benchmarks/run_coverage_benchmark.py text eol=lf

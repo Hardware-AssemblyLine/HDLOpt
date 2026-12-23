@@ -8,7 +8,7 @@ module csa_16bit (
     output wire [15:0] R   // out signal R
 );
 
-    wire [14:0] temp;
+    wire [15:0] temp;
 
     csa csa_inst0 (
         .a(M[0]),
@@ -33,6 +33,6 @@ module csa_16bit (
         end
     endgenerate
 
-    assign Q = temp[14];
+    assign Q = temp[15];
 
 endmodule

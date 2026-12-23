@@ -1,0 +1,4724 @@
+{
+  "rtl_files_sha256": {
+    "src/alu.v": "487cb096bb74f05c7a4dba6cb76bfc55a839d30e3a020ca234e1ff72e81e6577",
+    "src/booth_multiplier.v": "d93bceaba5055eda6c26943fd190cc0d3318db2a53635d3a214c1a10c10a2ef9",
+    "src/booth_substep.v": "f601ff31ee164f50f248ff4094dd8243a935c70c91d0c8f9420c38847c210f7f",
+    "src/carry_save_adder.v": "58c857d381aaaa6f205c2bae393be89575479687bc9223f5801eae402ae434f8",
+    "src/csa.v": "2123d8ceb884825cbadfcc98069e1333199476098053dd0954dd027d50941c38",
+    "src/csa_16bit.v": "a0eca55f05649c6c5a767e21a51e8776168d9aa942ffa31ccd1c4b4794039c03",
+    "src/full_adder.v": "25de57dbe3f13ab8c8c20bd39efea1b04a8eef657013b62b13043b4f78402c09",
+    "src/half_adder.v": "1f7c7801489711f9f2e739379e41a448150a602db784a4ae5321ffa49e7a67a6",
+    "src/xor2.v": "a0da6af6008647bc3b6ec817db3057b30466926c93dbbb998da542aa0d5c54f4"
+  },
+  "harness_files_sha256": {
+    "benchmarks/run_coverage_benchmark.py": "7364a5ed971e26c3afb26c4a42062dbb9076213c4fb43533097e98f51f98b719",
+    "hdlopt/scripts/verification/__init__.py": "eec715acda4aff0fa78562ddb56a35e53fb3e6f59a1a9935bca7df835b2223dd",
+    "hdlopt/scripts/verification/__main__.py": "12794d46531c005ccfc57cefdd14b3affa704b6af17b42ef36453ff0fef48ba5",
+    "hdlopt/scripts/verification/alu.svh": "2951082581d5636aeae9df431073be0a5db1617d0a3f919b92f5aaf9a1e82b45",
+    "hdlopt/scripts/verification/booth.svh": "ec2bb031e28aac2c6a9913e87e927799f5abfe0819734e15e4e374ebf690d1ea",
+    "hdlopt/scripts/verification/chain.svh": "88185ffc500aa6d6e626d94639a5e0016e1888ce4a958360850d78e6027d387e",
+    "hdlopt/scripts/verification/compressor.svh": "9f4e626c42b88df226f7c98b46bb3c4b8c8027b0141d614ebf47a921f296b55b",
+    "hdlopt/scripts/verification/metrics.py": "e4c3db9f0f684926a703d828d59791fcda257698a40b7b55ebb9286f2fd980ff",
+    "hdlopt/scripts/verification/mutations.py": "eb495aeae4c06d92c8d0e0d9299fe2bb3ff8357b0bb6f9fd381b33c223727959",
+    "hdlopt/scripts/verification/stimulus.py": "0ce36fcb744411c16adc97134f73ea9e0a04a125e8edfa0cd673a60d91fccd3e",
+    "hdlopt/scripts/verification/tb.sv": "760c9c928ba1952b351b88a58ac84ba0f4fda4311f73002b4d8e0d0690b552a2"
+  },
+  "source_files_sha256": {
+    "src/alu.v": "487cb096bb74f05c7a4dba6cb76bfc55a839d30e3a020ca234e1ff72e81e6577",
+    "src/booth_multiplier.v": "d93bceaba5055eda6c26943fd190cc0d3318db2a53635d3a214c1a10c10a2ef9",
+    "src/booth_substep.v": "f601ff31ee164f50f248ff4094dd8243a935c70c91d0c8f9420c38847c210f7f",
+    "src/carry_save_adder.v": "58c857d381aaaa6f205c2bae393be89575479687bc9223f5801eae402ae434f8",
+    "src/csa.v": "2123d8ceb884825cbadfcc98069e1333199476098053dd0954dd027d50941c38",
+    "src/csa_16bit.v": "a0eca55f05649c6c5a767e21a51e8776168d9aa942ffa31ccd1c4b4794039c03",
+    "src/full_adder.v": "25de57dbe3f13ab8c8c20bd39efea1b04a8eef657013b62b13043b4f78402c09",
+    "src/half_adder.v": "1f7c7801489711f9f2e739379e41a448150a602db784a4ae5321ffa49e7a67a6",
+    "src/xor2.v": "a0da6af6008647bc3b6ec817db3057b30466926c93dbbb998da542aa0d5c54f4",
+    "benchmarks/run_coverage_benchmark.py": "7364a5ed971e26c3afb26c4a42062dbb9076213c4fb43533097e98f51f98b719",
+    "hdlopt/scripts/verification/__init__.py": "eec715acda4aff0fa78562ddb56a35e53fb3e6f59a1a9935bca7df835b2223dd",
+    "hdlopt/scripts/verification/__main__.py": "12794d46531c005ccfc57cefdd14b3affa704b6af17b42ef36453ff0fef48ba5",
+    "hdlopt/scripts/verification/alu.svh": "2951082581d5636aeae9df431073be0a5db1617d0a3f919b92f5aaf9a1e82b45",
+    "hdlopt/scripts/verification/booth.svh": "ec2bb031e28aac2c6a9913e87e927799f5abfe0819734e15e4e374ebf690d1ea",
+    "hdlopt/scripts/verification/chain.svh": "88185ffc500aa6d6e626d94639a5e0016e1888ce4a958360850d78e6027d387e",
+    "hdlopt/scripts/verification/compressor.svh": "9f4e626c42b88df226f7c98b46bb3c4b8c8027b0141d614ebf47a921f296b55b",
+    "hdlopt/scripts/verification/metrics.py": "e4c3db9f0f684926a703d828d59791fcda257698a40b7b55ebb9286f2fd980ff",
+    "hdlopt/scripts/verification/mutations.py": "eb495aeae4c06d92c8d0e0d9299fe2bb3ff8357b0bb6f9fd381b33c223727959",
+    "hdlopt/scripts/verification/stimulus.py": "0ce36fcb744411c16adc97134f73ea9e0a04a125e8edfa0cd673a60d91fccd3e",
+    "hdlopt/scripts/verification/tb.sv": "760c9c928ba1952b351b88a58ac84ba0f4fda4311f73002b4d8e0d0690b552a2"
+  },
+  "source_manifest_sha256": "45b15c63a2a5860983da3f43f08d6aeb2e9cafbed7ccdb32bc1c06e1b351949b",
+  "source_mtime_ns": {
+    "src/alu.v": 1798020748422656700,
+    "src/booth_multiplier.v": 1798020748424684500,
+    "src/booth_substep.v": 1798020748426196500,
+    "src/carry_save_adder.v": 1798054783296366100,
+    "src/csa.v": 1798054783296366100,
+    "src/csa_16bit.v": 1798054783297363900,
+    "src/full_adder.v": 1798054783293320500,
+    "src/half_adder.v": 1798054783294323900,
+    "src/xor2.v": 1798054783295321600,
+    "benchmarks/run_coverage_benchmark.py": 1798054937196547600,
+    "hdlopt/scripts/verification/__init__.py": 1798054937203551400,
+    "hdlopt/scripts/verification/__main__.py": 1798054937204552400,
+    "hdlopt/scripts/verification/alu.svh": 1798054937197548100,
+    "hdlopt/scripts/verification/booth.svh": 1798054937198554500,
+    "hdlopt/scripts/verification/chain.svh": 1798054937198554500,
+    "hdlopt/scripts/verification/compressor.svh": 1798054937199548400,
+    "hdlopt/scripts/verification/metrics.py": 1798054937200548000,
+    "hdlopt/scripts/verification/mutations.py": 1798054937201549000,
+    "hdlopt/scripts/verification/stimulus.py": 1798054937202553200,
+    "hdlopt/scripts/verification/tb.sv": 1798054937202553200
+  },
+  "latest_source_mtime_utc": "2026-12-23T19:42:17.204552+00:00",
+  "started_at_utc": "2026-12-23T19:42:29.883091+00:00",
+  "completed_at_utc": "2026-12-23T19:44:48.145546+00:00",
+  "verilator_version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+  "iverilog_version": "Icarus Verilog version 12.0 (stable) ()",
+  "quick": false,
+  "configurations": 10,
+  "mutations": [
+    {
+      "name": "invert borrow",
+      "top": "alu",
+      "width": 16,
+      "module": "alu",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 5404,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 5404,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "wrong overflow sign",
+      "top": "alu",
+      "width": 16,
+      "module": "alu",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 5404,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 5404,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "zero-fill signed shift",
+      "top": "alu",
+      "width": 16,
+      "module": "alu",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 5404,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 5404,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "swap recoding actions",
+      "top": "booth_multiplier",
+      "width": 16,
+      "module": "booth_substep",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "truncate accumulator",
+      "top": "booth_multiplier",
+      "width": 16,
+      "module": "booth_substep",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "early valid",
+      "top": "booth_multiplier",
+      "width": 16,
+      "module": "booth_multiplier",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "out-of-range input bit",
+      "top": "booth_multiplier",
+      "width": 16,
+      "module": "booth_multiplier",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 789,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "drop majority term",
+      "top": "carry_save_adder",
+      "width": 16,
+      "module": "full_adder",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "OR instead of XOR",
+      "top": "carry_save_adder",
+      "width": 16,
+      "module": "half_adder",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "disable subtract inversion",
+      "top": "csa_16bit",
+      "width": 16,
+      "module": "csa",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "penultimate carry tap",
+      "top": "csa_16bit",
+      "width": 16,
+      "module": "csa_16bit",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": false,
+            "verilator": false
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    },
+    {
+      "name": "drop stage 8 carry",
+      "top": "csa_16bit",
+      "width": 16,
+      "module": "csa_16bit",
+      "results": {
+        "smoke": {
+          "vectors": 3,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "random_64": {
+          "vectors": 64,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "equal_budget_random": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        },
+        "closure": {
+          "vectors": 591,
+          "killed": {
+            "iverilog": true,
+            "verilator": true
+          },
+          "agreement": true
+        }
+      }
+    }
+  ],
+  "mutation_totals": {
+    "smoke": {
+      "total": 12,
+      "agreement": 12,
+      "verilator": 8,
+      "iverilog": 8
+    },
+    "random_64": {
+      "total": 12,
+      "agreement": 12,
+      "verilator": 10,
+      "iverilog": 10
+    },
+    "equal_budget_random": {
+      "total": 12,
+      "agreement": 12,
+      "verilator": 11,
+      "iverilog": 11
+    },
+    "closure": {
+      "total": 12,
+      "agreement": 12,
+      "verilator": 12,
+      "iverilog": 12
+    }
+  },
+  "results": [
+    {
+      "top": "alu",
+      "width": 8,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 9,
+        "total": 280,
+        "percent": 3.21
+      },
+      "rising": {
+        "hits": 5,
+        "total": 51,
+        "percent": 9.8
+      },
+      "falling": {
+        "hits": 3,
+        "total": 51,
+        "percent": 5.88
+      },
+      "native": {
+        "hits": 6,
+        "total": 51,
+        "percent": 11.76
+      },
+      "directional": {
+        "hits": 8,
+        "total": 102,
+        "percent": 7.84
+      },
+      "lines": {
+        "hits": 3,
+        "total": 13,
+        "percent": 23.08
+      },
+      "missing": {
+        "tb.dut.A[0]": "fall",
+        "tb.dut.A[1]": "both",
+        "tb.dut.A[2]": "both",
+        "tb.dut.A[3]": "both",
+        "tb.dut.A[4]": "both",
+        "tb.dut.A[5]": "both",
+        "tb.dut.A[6]": "both",
+        "tb.dut.A[7]": "both",
+        "tb.dut.B[1]": "both",
+        "tb.dut.B[2]": "both",
+        "tb.dut.B[3]": "both",
+        "tb.dut.B[4]": "both",
+        "tb.dut.B[5]": "both",
+        "tb.dut.B[6]": "both",
+        "tb.dut.B[7]": "both",
+        "tb.dut.opcode[0]": "fall",
+        "tb.dut.opcode[1]": "both",
+        "tb.dut.opcode[2]": "both",
+        "tb.dut.opcode[3]": "both",
+        "tb.dut.sel[0]": "both",
+        "tb.dut.sel[1]": "both",
+        "tb.dut.sel[2]": "both",
+        "tb.dut.carry": "both",
+        "tb.dut.mult_result[0]": "both",
+        "tb.dut.mult_result[1]": "both",
+        "tb.dut.mult_result[2]": "both",
+        "tb.dut.mult_result[3]": "both",
+        "tb.dut.mult_result[4]": "both",
+        "tb.dut.mult_result[5]": "both",
+        "tb.dut.mult_result[6]": "both",
+        "tb.dut.mult_result[7]": "both",
+        "tb.dut.mult_result[8]": "both",
+        "tb.dut.mult_result[9]": "both",
+        "tb.dut.mult_result[10]": "both",
+        "tb.dut.mult_result[11]": "both",
+        "tb.dut.mult_result[12]": "both",
+        "tb.dut.mult_result[13]": "both",
+        "tb.dut.mult_result[14]": "both",
+        "tb.dut.mult_result[15]": "both",
+        "tb.dut.overflow": "both",
+        "tb.dut.result[0]": "fall",
+        "tb.dut.result[2]": "both",
+        "tb.dut.result[3]": "both",
+        "tb.dut.result[4]": "both",
+        "tb.dut.result[5]": "both",
+        "tb.dut.result[6]": "both",
+        "tb.dut.result[7]": "both",
+        "tb.dut.sign": "both",
+        "tb.dut.zero": "rise"
+      }
+    },
+    {
+      "top": "alu",
+      "width": 8,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 201177861202346408,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 87,
+        "total": 280,
+        "percent": 31.07
+      },
+      "rising": {
+        "hits": 47,
+        "total": 51,
+        "percent": 92.16
+      },
+      "falling": {
+        "hits": 47,
+        "total": 51,
+        "percent": 92.16
+      },
+      "native": {
+        "hits": 47,
+        "total": 51,
+        "percent": 92.16
+      },
+      "directional": {
+        "hits": 94,
+        "total": 102,
+        "percent": 92.16
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {
+        "tb.dut.mult_result[0]": "both",
+        "tb.dut.mult_result[10]": "both",
+        "tb.dut.mult_result[13]": "both",
+        "tb.dut.mult_result[14]": "both"
+      }
+    },
+    {
+      "top": "alu",
+      "width": 8,
+      "profile": "equal_budget_random",
+      "vectors": 3612,
+      "seed": 201177861202346408,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 280,
+        "total": 280,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 51,
+        "total": 51,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 51,
+        "total": 51,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 51,
+        "total": 51,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 102,
+        "total": 102,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "alu",
+      "width": 8,
+      "profile": "closure",
+      "vectors": 3612,
+      "seed": 6412663413323503144,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 280,
+        "total": 280,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 51,
+        "total": 51,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 51,
+        "total": 51,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 51,
+        "total": 51,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 102,
+        "total": 102,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "alu",
+      "width": 16,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 9,
+        "total": 280,
+        "percent": 3.21
+      },
+      "rising": {
+        "hits": 5,
+        "total": 91,
+        "percent": 5.49
+      },
+      "falling": {
+        "hits": 3,
+        "total": 91,
+        "percent": 3.3
+      },
+      "native": {
+        "hits": 6,
+        "total": 91,
+        "percent": 6.59
+      },
+      "directional": {
+        "hits": 8,
+        "total": 182,
+        "percent": 4.4
+      },
+      "lines": {
+        "hits": 3,
+        "total": 13,
+        "percent": 23.08
+      },
+      "missing": {
+        "tb.dut.A[0]": "fall",
+        "tb.dut.A[1]": "both",
+        "tb.dut.A[2]": "both",
+        "tb.dut.A[3]": "both",
+        "tb.dut.A[4]": "both",
+        "tb.dut.A[5]": "both",
+        "tb.dut.A[6]": "both",
+        "tb.dut.A[7]": "both",
+        "tb.dut.A[8]": "both",
+        "tb.dut.A[9]": "both",
+        "tb.dut.A[10]": "both",
+        "tb.dut.A[11]": "both",
+        "tb.dut.A[12]": "both",
+        "tb.dut.A[13]": "both",
+        "tb.dut.A[14]": "both",
+        "tb.dut.A[15]": "both",
+        "tb.dut.B[1]": "both",
+        "tb.dut.B[2]": "both",
+        "tb.dut.B[3]": "both",
+        "tb.dut.B[4]": "both",
+        "tb.dut.B[5]": "both",
+        "tb.dut.B[6]": "both",
+        "tb.dut.B[7]": "both",
+        "tb.dut.B[8]": "both",
+        "tb.dut.B[9]": "both",
+        "tb.dut.B[10]": "both",
+        "tb.dut.B[11]": "both",
+        "tb.dut.B[12]": "both",
+        "tb.dut.B[13]": "both",
+        "tb.dut.B[14]": "both",
+        "tb.dut.B[15]": "both",
+        "tb.dut.opcode[0]": "fall",
+        "tb.dut.opcode[1]": "both",
+        "tb.dut.opcode[2]": "both",
+        "tb.dut.opcode[3]": "both",
+        "tb.dut.sel[0]": "both",
+        "tb.dut.sel[1]": "both",
+        "tb.dut.sel[2]": "both",
+        "tb.dut.carry": "both",
+        "tb.dut.mult_result[0]": "both",
+        "tb.dut.mult_result[1]": "both",
+        "tb.dut.mult_result[2]": "both",
+        "tb.dut.mult_result[3]": "both",
+        "tb.dut.mult_result[4]": "both",
+        "tb.dut.mult_result[5]": "both",
+        "tb.dut.mult_result[6]": "both",
+        "tb.dut.mult_result[7]": "both",
+        "tb.dut.mult_result[8]": "both",
+        "tb.dut.mult_result[9]": "both",
+        "tb.dut.mult_result[10]": "both",
+        "tb.dut.mult_result[11]": "both",
+        "tb.dut.mult_result[12]": "both",
+        "tb.dut.mult_result[13]": "both",
+        "tb.dut.mult_result[14]": "both",
+        "tb.dut.mult_result[15]": "both",
+        "tb.dut.mult_result[16]": "both",
+        "tb.dut.mult_result[17]": "both",
+        "tb.dut.mult_result[18]": "both",
+        "tb.dut.mult_result[19]": "both",
+        "tb.dut.mult_result[20]": "both",
+        "tb.dut.mult_result[21]": "both",
+        "tb.dut.mult_result[22]": "both",
+        "tb.dut.mult_result[23]": "both",
+        "tb.dut.mult_result[24]": "both",
+        "tb.dut.mult_result[25]": "both",
+        "tb.dut.mult_result[26]": "both",
+        "tb.dut.mult_result[27]": "both",
+        "tb.dut.mult_result[28]": "both",
+        "tb.dut.mult_result[29]": "both",
+        "tb.dut.mult_result[30]": "both",
+        "tb.dut.mult_result[31]": "both",
+        "tb.dut.overflow": "both",
+        "tb.dut.result[0]": "fall",
+        "tb.dut.result[2]": "both",
+        "tb.dut.result[3]": "both",
+        "tb.dut.result[4]": "both",
+        "tb.dut.result[5]": "both",
+        "tb.dut.result[6]": "both",
+        "tb.dut.result[7]": "both",
+        "tb.dut.result[8]": "both",
+        "tb.dut.result[9]": "both",
+        "tb.dut.result[10]": "both",
+        "tb.dut.result[11]": "both",
+        "tb.dut.result[12]": "both",
+        "tb.dut.result[13]": "both",
+        "tb.dut.result[14]": "both",
+        "tb.dut.result[15]": "both",
+        "tb.dut.sign": "both",
+        "tb.dut.zero": "rise"
+      }
+    },
+    {
+      "top": "alu",
+      "width": 16,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 6334518713669090840,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 78,
+        "total": 280,
+        "percent": 27.86
+      },
+      "rising": {
+        "hits": 87,
+        "total": 91,
+        "percent": 95.6
+      },
+      "falling": {
+        "hits": 87,
+        "total": 91,
+        "percent": 95.6
+      },
+      "native": {
+        "hits": 87,
+        "total": 91,
+        "percent": 95.6
+      },
+      "directional": {
+        "hits": 174,
+        "total": 182,
+        "percent": 95.6
+      },
+      "lines": {
+        "hits": 12,
+        "total": 13,
+        "percent": 92.31
+      },
+      "missing": {
+        "tb.dut.mult_result[4]": "both",
+        "tb.dut.mult_result[17]": "both",
+        "tb.dut.mult_result[23]": "both",
+        "tb.dut.mult_result[24]": "both"
+      }
+    },
+    {
+      "top": "alu",
+      "width": 16,
+      "profile": "equal_budget_random",
+      "vectors": 5404,
+      "seed": 6334518713669090840,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 280,
+        "total": 280,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 91,
+        "total": 91,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 91,
+        "total": 91,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 91,
+        "total": 91,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 182,
+        "total": 182,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "alu",
+      "width": 16,
+      "profile": "closure",
+      "vectors": 5404,
+      "seed": 9114243466188190407,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 280,
+        "total": 280,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 91,
+        "total": 91,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 91,
+        "total": 91,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 91,
+        "total": 91,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 182,
+        "total": 182,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "alu",
+      "width": 32,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 9,
+        "total": 280,
+        "percent": 3.21
+      },
+      "rising": {
+        "hits": 5,
+        "total": 171,
+        "percent": 2.92
+      },
+      "falling": {
+        "hits": 3,
+        "total": 171,
+        "percent": 1.75
+      },
+      "native": {
+        "hits": 6,
+        "total": 171,
+        "percent": 3.51
+      },
+      "directional": {
+        "hits": 8,
+        "total": 342,
+        "percent": 2.34
+      },
+      "lines": {
+        "hits": 3,
+        "total": 13,
+        "percent": 23.08
+      },
+      "missing": {
+        "tb.dut.A[0]": "fall",
+        "tb.dut.A[1]": "both",
+        "tb.dut.A[2]": "both",
+        "tb.dut.A[3]": "both",
+        "tb.dut.A[4]": "both",
+        "tb.dut.A[5]": "both",
+        "tb.dut.A[6]": "both",
+        "tb.dut.A[7]": "both",
+        "tb.dut.A[8]": "both",
+        "tb.dut.A[9]": "both",
+        "tb.dut.A[10]": "both",
+        "tb.dut.A[11]": "both",
+        "tb.dut.A[12]": "both",
+        "tb.dut.A[13]": "both",
+        "tb.dut.A[14]": "both",
+        "tb.dut.A[15]": "both",
+        "tb.dut.A[16]": "both",
+        "tb.dut.A[17]": "both",
+        "tb.dut.A[18]": "both",
+        "tb.dut.A[19]": "both",
+        "tb.dut.A[20]": "both",
+        "tb.dut.A[21]": "both",
+        "tb.dut.A[22]": "both",
+        "tb.dut.A[23]": "both",
+        "tb.dut.A[24]": "both",
+        "tb.dut.A[25]": "both",
+        "tb.dut.A[26]": "both",
+        "tb.dut.A[27]": "both",
+        "tb.dut.A[28]": "both",
+        "tb.dut.A[29]": "both",
+        "tb.dut.A[30]": "both",
+        "tb.dut.A[31]": "both",
+        "tb.dut.B[1]": "both",
+        "tb.dut.B[2]": "both",
+        "tb.dut.B[3]": "both",
+        "tb.dut.B[4]": "both",
+        "tb.dut.B[5]": "both",
+        "tb.dut.B[6]": "both",
+        "tb.dut.B[7]": "both",
+        "tb.dut.B[8]": "both",
+        "tb.dut.B[9]": "both",
+        "tb.dut.B[10]": "both",
+        "tb.dut.B[11]": "both",
+        "tb.dut.B[12]": "both",
+        "tb.dut.B[13]": "both",
+        "tb.dut.B[14]": "both",
+        "tb.dut.B[15]": "both",
+        "tb.dut.B[16]": "both",
+        "tb.dut.B[17]": "both",
+        "tb.dut.B[18]": "both",
+        "tb.dut.B[19]": "both",
+        "tb.dut.B[20]": "both",
+        "tb.dut.B[21]": "both",
+        "tb.dut.B[22]": "both",
+        "tb.dut.B[23]": "both",
+        "tb.dut.B[24]": "both",
+        "tb.dut.B[25]": "both",
+        "tb.dut.B[26]": "both",
+        "tb.dut.B[27]": "both",
+        "tb.dut.B[28]": "both",
+        "tb.dut.B[29]": "both",
+        "tb.dut.B[30]": "both",
+        "tb.dut.B[31]": "both",
+        "tb.dut.opcode[0]": "fall",
+        "tb.dut.opcode[1]": "both",
+        "tb.dut.opcode[2]": "both",
+        "tb.dut.opcode[3]": "both",
+        "tb.dut.sel[0]": "both",
+        "tb.dut.sel[1]": "both",
+        "tb.dut.sel[2]": "both",
+        "tb.dut.carry": "both",
+        "tb.dut.mult_result[0]": "both",
+        "tb.dut.mult_result[1]": "both",
+        "tb.dut.mult_result[2]": "both",
+        "tb.dut.mult_result[3]": "both",
+        "tb.dut.mult_result[4]": "both",
+        "tb.dut.mult_result[5]": "both",
+        "tb.dut.mult_result[6]": "both",
+        "tb.dut.mult_result[7]": "both",
+        "tb.dut.mult_result[8]": "both",
+        "tb.dut.mult_result[9]": "both",
+        "tb.dut.mult_result[10]": "both",
+        "tb.dut.mult_result[11]": "both",
+        "tb.dut.mult_result[12]": "both",
+        "tb.dut.mult_result[13]": "both",
+        "tb.dut.mult_result[14]": "both",
+        "tb.dut.mult_result[15]": "both",
+        "tb.dut.mult_result[16]": "both",
+        "tb.dut.mult_result[17]": "both",
+        "tb.dut.mult_result[18]": "both",
+        "tb.dut.mult_result[19]": "both",
+        "tb.dut.mult_result[20]": "both",
+        "tb.dut.mult_result[21]": "both",
+        "tb.dut.mult_result[22]": "both",
+        "tb.dut.mult_result[23]": "both",
+        "tb.dut.mult_result[24]": "both",
+        "tb.dut.mult_result[25]": "both",
+        "tb.dut.mult_result[26]": "both",
+        "tb.dut.mult_result[27]": "both",
+        "tb.dut.mult_result[28]": "both",
+        "tb.dut.mult_result[29]": "both",
+        "tb.dut.mult_result[30]": "both",
+        "tb.dut.mult_result[31]": "both",
+        "tb.dut.mult_result[32]": "both",
+        "tb.dut.mult_result[33]": "both",
+        "tb.dut.mult_result[34]": "both",
+        "tb.dut.mult_result[35]": "both",
+        "tb.dut.mult_result[36]": "both",
+        "tb.dut.mult_result[37]": "both",
+        "tb.dut.mult_result[38]": "both",
+        "tb.dut.mult_result[39]": "both",
+        "tb.dut.mult_result[40]": "both",
+        "tb.dut.mult_result[41]": "both",
+        "tb.dut.mult_result[42]": "both",
+        "tb.dut.mult_result[43]": "both",
+        "tb.dut.mult_result[44]": "both",
+        "tb.dut.mult_result[45]": "both",
+        "tb.dut.mult_result[46]": "both",
+        "tb.dut.mult_result[47]": "both",
+        "tb.dut.mult_result[48]": "both",
+        "tb.dut.mult_result[49]": "both",
+        "tb.dut.mult_result[50]": "both",
+        "tb.dut.mult_result[51]": "both",
+        "tb.dut.mult_result[52]": "both",
+        "tb.dut.mult_result[53]": "both",
+        "tb.dut.mult_result[54]": "both",
+        "tb.dut.mult_result[55]": "both",
+        "tb.dut.mult_result[56]": "both",
+        "tb.dut.mult_result[57]": "both",
+        "tb.dut.mult_result[58]": "both",
+        "tb.dut.mult_result[59]": "both",
+        "tb.dut.mult_result[60]": "both",
+        "tb.dut.mult_result[61]": "both",
+        "tb.dut.mult_result[62]": "both",
+        "tb.dut.mult_result[63]": "both",
+        "tb.dut.overflow": "both",
+        "tb.dut.result[0]": "fall",
+        "tb.dut.result[2]": "both",
+        "tb.dut.result[3]": "both",
+        "tb.dut.result[4]": "both",
+        "tb.dut.result[5]": "both",
+        "tb.dut.result[6]": "both",
+        "tb.dut.result[7]": "both",
+        "tb.dut.result[8]": "both",
+        "tb.dut.result[9]": "both",
+        "tb.dut.result[10]": "both",
+        "tb.dut.result[11]": "both",
+        "tb.dut.result[12]": "both",
+        "tb.dut.result[13]": "both",
+        "tb.dut.result[14]": "both",
+        "tb.dut.result[15]": "both",
+        "tb.dut.result[16]": "both",
+        "tb.dut.result[17]": "both",
+        "tb.dut.result[18]": "both",
+        "tb.dut.result[19]": "both",
+        "tb.dut.result[20]": "both",
+        "tb.dut.result[21]": "both",
+        "tb.dut.result[22]": "both",
+        "tb.dut.result[23]": "both",
+        "tb.dut.result[24]": "both",
+        "tb.dut.result[25]": "both",
+        "tb.dut.result[26]": "both",
+        "tb.dut.result[27]": "both",
+        "tb.dut.result[28]": "both",
+        "tb.dut.result[29]": "both",
+        "tb.dut.result[30]": "both",
+        "tb.dut.result[31]": "both",
+        "tb.dut.sign": "both",
+        "tb.dut.zero": "rise"
+      }
+    },
+    {
+      "top": "alu",
+      "width": 32,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 7363618955256583315,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 76,
+        "total": 280,
+        "percent": 27.14
+      },
+      "rising": {
+        "hits": 132,
+        "total": 171,
+        "percent": 77.19
+      },
+      "falling": {
+        "hits": 132,
+        "total": 171,
+        "percent": 77.19
+      },
+      "native": {
+        "hits": 132,
+        "total": 171,
+        "percent": 77.19
+      },
+      "directional": {
+        "hits": 264,
+        "total": 342,
+        "percent": 77.19
+      },
+      "lines": {
+        "hits": 12,
+        "total": 13,
+        "percent": 92.31
+      },
+      "missing": {
+        "tb.dut.carry": "both",
+        "tb.dut.mult_result[0]": "both",
+        "tb.dut.mult_result[1]": "both",
+        "tb.dut.mult_result[2]": "both",
+        "tb.dut.mult_result[3]": "both",
+        "tb.dut.mult_result[4]": "both",
+        "tb.dut.mult_result[6]": "both",
+        "tb.dut.mult_result[7]": "both",
+        "tb.dut.mult_result[11]": "both",
+        "tb.dut.mult_result[13]": "both",
+        "tb.dut.mult_result[14]": "both",
+        "tb.dut.mult_result[16]": "both",
+        "tb.dut.mult_result[19]": "both",
+        "tb.dut.mult_result[20]": "both",
+        "tb.dut.mult_result[21]": "both",
+        "tb.dut.mult_result[22]": "both",
+        "tb.dut.mult_result[23]": "both",
+        "tb.dut.mult_result[24]": "both",
+        "tb.dut.mult_result[26]": "both",
+        "tb.dut.mult_result[27]": "both",
+        "tb.dut.mult_result[28]": "both",
+        "tb.dut.mult_result[29]": "both",
+        "tb.dut.mult_result[34]": "both",
+        "tb.dut.mult_result[35]": "both",
+        "tb.dut.mult_result[36]": "both",
+        "tb.dut.mult_result[39]": "both",
+        "tb.dut.mult_result[40]": "both",
+        "tb.dut.mult_result[43]": "both",
+        "tb.dut.mult_result[46]": "both",
+        "tb.dut.mult_result[47]": "both",
+        "tb.dut.mult_result[49]": "both",
+        "tb.dut.mult_result[52]": "both",
+        "tb.dut.mult_result[53]": "both",
+        "tb.dut.mult_result[56]": "both",
+        "tb.dut.mult_result[57]": "both",
+        "tb.dut.mult_result[58]": "both",
+        "tb.dut.mult_result[59]": "both",
+        "tb.dut.mult_result[62]": "both",
+        "tb.dut.mult_result[63]": "both"
+      }
+    },
+    {
+      "top": "alu",
+      "width": 32,
+      "profile": "equal_budget_random",
+      "vectors": 8988,
+      "seed": 7363618955256583315,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 280,
+        "total": 280,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 171,
+        "total": 171,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 171,
+        "total": 171,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 171,
+        "total": 171,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 342,
+        "total": 342,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "alu",
+      "width": 32,
+      "profile": "closure",
+      "vectors": 8988,
+      "seed": 11854911417246909840,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 280,
+        "total": 280,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 171,
+        "total": 171,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 171,
+        "total": 171,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 171,
+        "total": 171,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 342,
+        "total": 342,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 13,
+        "total": 13,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 8,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 20,
+        "total": 103,
+        "percent": 19.42
+      },
+      "rising": {
+        "hits": 89,
+        "total": 117,
+        "percent": 76.07
+      },
+      "falling": {
+        "hits": 88,
+        "total": 117,
+        "percent": 75.21
+      },
+      "native": {
+        "hits": 89,
+        "total": 117,
+        "percent": 76.07
+      },
+      "directional": {
+        "hits": 177,
+        "total": 234,
+        "percent": 75.64
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {
+        "tb.dut.X[0]": "fall",
+        "tb.dut.X[1]": "both",
+        "tb.dut.X[2]": "both",
+        "tb.dut.X[3]": "both",
+        "tb.dut.X[4]": "both",
+        "tb.dut.X[5]": "both",
+        "tb.dut.X[6]": "both",
+        "tb.dut.X[7]": "both",
+        "tb.dut.Y[1]": "both",
+        "tb.dut.Y[2]": "both",
+        "tb.dut.Y[3]": "both",
+        "tb.dut.Y[4]": "both",
+        "tb.dut.Y[5]": "both",
+        "tb.dut.Y[6]": "both",
+        "tb.dut.Y[7]": "both",
+        "tb.dut.operand[1]": "both",
+        "tb.dut.operand[2]": "both",
+        "tb.dut.operand[3]": "both",
+        "tb.dut.operand[4]": "both",
+        "tb.dut.operand[5]": "both",
+        "tb.dut.operand[6]": "both",
+        "tb.dut.operand[7]": "both",
+        "tb.dut.step.B[1]": "both",
+        "tb.dut.step.B[2]": "both",
+        "tb.dut.step.B[3]": "both",
+        "tb.dut.step.B[4]": "both",
+        "tb.dut.step.B[5]": "both",
+        "tb.dut.step.B[6]": "both",
+        "tb.dut.step.B[7]": "both"
+      }
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 8,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 5890165400481326267,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 78,
+        "total": 103,
+        "percent": 75.73
+      },
+      "rising": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 234,
+        "total": 234,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 8,
+      "profile": "equal_budget_random",
+      "vectors": 677,
+      "seed": 5890165400481326267,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 79,
+        "total": 103,
+        "percent": 76.7
+      },
+      "rising": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 234,
+        "total": 234,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 8,
+      "profile": "closure",
+      "vectors": 677,
+      "seed": 12621430222785078522,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 103,
+        "total": 103,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 117,
+        "total": 117,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 234,
+        "total": 234,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 16,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 36,
+        "total": 199,
+        "percent": 18.09
+      },
+      "rising": {
+        "hits": 162,
+        "total": 222,
+        "percent": 72.97
+      },
+      "falling": {
+        "hits": 161,
+        "total": 222,
+        "percent": 72.52
+      },
+      "native": {
+        "hits": 162,
+        "total": 222,
+        "percent": 72.97
+      },
+      "directional": {
+        "hits": 323,
+        "total": 444,
+        "percent": 72.75
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {
+        "tb.dut.X[0]": "fall",
+        "tb.dut.X[1]": "both",
+        "tb.dut.X[2]": "both",
+        "tb.dut.X[3]": "both",
+        "tb.dut.X[4]": "both",
+        "tb.dut.X[5]": "both",
+        "tb.dut.X[6]": "both",
+        "tb.dut.X[7]": "both",
+        "tb.dut.X[8]": "both",
+        "tb.dut.X[9]": "both",
+        "tb.dut.X[10]": "both",
+        "tb.dut.X[11]": "both",
+        "tb.dut.X[12]": "both",
+        "tb.dut.X[13]": "both",
+        "tb.dut.X[14]": "both",
+        "tb.dut.X[15]": "both",
+        "tb.dut.Y[1]": "both",
+        "tb.dut.Y[2]": "both",
+        "tb.dut.Y[3]": "both",
+        "tb.dut.Y[4]": "both",
+        "tb.dut.Y[5]": "both",
+        "tb.dut.Y[6]": "both",
+        "tb.dut.Y[7]": "both",
+        "tb.dut.Y[8]": "both",
+        "tb.dut.Y[9]": "both",
+        "tb.dut.Y[10]": "both",
+        "tb.dut.Y[11]": "both",
+        "tb.dut.Y[12]": "both",
+        "tb.dut.Y[13]": "both",
+        "tb.dut.Y[14]": "both",
+        "tb.dut.Y[15]": "both",
+        "tb.dut.operand[1]": "both",
+        "tb.dut.operand[2]": "both",
+        "tb.dut.operand[3]": "both",
+        "tb.dut.operand[4]": "both",
+        "tb.dut.operand[5]": "both",
+        "tb.dut.operand[6]": "both",
+        "tb.dut.operand[7]": "both",
+        "tb.dut.operand[8]": "both",
+        "tb.dut.operand[9]": "both",
+        "tb.dut.operand[10]": "both",
+        "tb.dut.operand[11]": "both",
+        "tb.dut.operand[12]": "both",
+        "tb.dut.operand[13]": "both",
+        "tb.dut.operand[14]": "both",
+        "tb.dut.operand[15]": "both",
+        "tb.dut.step.B[1]": "both",
+        "tb.dut.step.B[2]": "both",
+        "tb.dut.step.B[3]": "both",
+        "tb.dut.step.B[4]": "both",
+        "tb.dut.step.B[5]": "both",
+        "tb.dut.step.B[6]": "both",
+        "tb.dut.step.B[7]": "both",
+        "tb.dut.step.B[8]": "both",
+        "tb.dut.step.B[9]": "both",
+        "tb.dut.step.B[10]": "both",
+        "tb.dut.step.B[11]": "both",
+        "tb.dut.step.B[12]": "both",
+        "tb.dut.step.B[13]": "both",
+        "tb.dut.step.B[14]": "both",
+        "tb.dut.step.B[15]": "both"
+      }
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 16,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 12280907911084114872,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 174,
+        "total": 199,
+        "percent": 87.44
+      },
+      "rising": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 444,
+        "total": 444,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 16,
+      "profile": "equal_budget_random",
+      "vectors": 789,
+      "seed": 12280907911084114872,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 174,
+        "total": 199,
+        "percent": 87.44
+      },
+      "rising": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 444,
+        "total": 444,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 16,
+      "profile": "closure",
+      "vectors": 789,
+      "seed": 11389971714610790868,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 199,
+        "total": 199,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 222,
+        "total": 222,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 444,
+        "total": 444,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 32,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 68,
+        "total": 391,
+        "percent": 17.39
+      },
+      "rising": {
+        "hits": 307,
+        "total": 431,
+        "percent": 71.23
+      },
+      "falling": {
+        "hits": 306,
+        "total": 431,
+        "percent": 71.0
+      },
+      "native": {
+        "hits": 307,
+        "total": 431,
+        "percent": 71.23
+      },
+      "directional": {
+        "hits": 613,
+        "total": 862,
+        "percent": 71.11
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {
+        "tb.dut.X[0]": "fall",
+        "tb.dut.X[1]": "both",
+        "tb.dut.X[2]": "both",
+        "tb.dut.X[3]": "both",
+        "tb.dut.X[4]": "both",
+        "tb.dut.X[5]": "both",
+        "tb.dut.X[6]": "both",
+        "tb.dut.X[7]": "both",
+        "tb.dut.X[8]": "both",
+        "tb.dut.X[9]": "both",
+        "tb.dut.X[10]": "both",
+        "tb.dut.X[11]": "both",
+        "tb.dut.X[12]": "both",
+        "tb.dut.X[13]": "both",
+        "tb.dut.X[14]": "both",
+        "tb.dut.X[15]": "both",
+        "tb.dut.X[16]": "both",
+        "tb.dut.X[17]": "both",
+        "tb.dut.X[18]": "both",
+        "tb.dut.X[19]": "both",
+        "tb.dut.X[20]": "both",
+        "tb.dut.X[21]": "both",
+        "tb.dut.X[22]": "both",
+        "tb.dut.X[23]": "both",
+        "tb.dut.X[24]": "both",
+        "tb.dut.X[25]": "both",
+        "tb.dut.X[26]": "both",
+        "tb.dut.X[27]": "both",
+        "tb.dut.X[28]": "both",
+        "tb.dut.X[29]": "both",
+        "tb.dut.X[30]": "both",
+        "tb.dut.X[31]": "both",
+        "tb.dut.Y[1]": "both",
+        "tb.dut.Y[2]": "both",
+        "tb.dut.Y[3]": "both",
+        "tb.dut.Y[4]": "both",
+        "tb.dut.Y[5]": "both",
+        "tb.dut.Y[6]": "both",
+        "tb.dut.Y[7]": "both",
+        "tb.dut.Y[8]": "both",
+        "tb.dut.Y[9]": "both",
+        "tb.dut.Y[10]": "both",
+        "tb.dut.Y[11]": "both",
+        "tb.dut.Y[12]": "both",
+        "tb.dut.Y[13]": "both",
+        "tb.dut.Y[14]": "both",
+        "tb.dut.Y[15]": "both",
+        "tb.dut.Y[16]": "both",
+        "tb.dut.Y[17]": "both",
+        "tb.dut.Y[18]": "both",
+        "tb.dut.Y[19]": "both",
+        "tb.dut.Y[20]": "both",
+        "tb.dut.Y[21]": "both",
+        "tb.dut.Y[22]": "both",
+        "tb.dut.Y[23]": "both",
+        "tb.dut.Y[24]": "both",
+        "tb.dut.Y[25]": "both",
+        "tb.dut.Y[26]": "both",
+        "tb.dut.Y[27]": "both",
+        "tb.dut.Y[28]": "both",
+        "tb.dut.Y[29]": "both",
+        "tb.dut.Y[30]": "both",
+        "tb.dut.Y[31]": "both",
+        "tb.dut.operand[1]": "both",
+        "tb.dut.operand[2]": "both",
+        "tb.dut.operand[3]": "both",
+        "tb.dut.operand[4]": "both",
+        "tb.dut.operand[5]": "both",
+        "tb.dut.operand[6]": "both",
+        "tb.dut.operand[7]": "both",
+        "tb.dut.operand[8]": "both",
+        "tb.dut.operand[9]": "both",
+        "tb.dut.operand[10]": "both",
+        "tb.dut.operand[11]": "both",
+        "tb.dut.operand[12]": "both",
+        "tb.dut.operand[13]": "both",
+        "tb.dut.operand[14]": "both",
+        "tb.dut.operand[15]": "both",
+        "tb.dut.operand[16]": "both",
+        "tb.dut.operand[17]": "both",
+        "tb.dut.operand[18]": "both",
+        "tb.dut.operand[19]": "both",
+        "tb.dut.operand[20]": "both",
+        "tb.dut.operand[21]": "both",
+        "tb.dut.operand[22]": "both",
+        "tb.dut.operand[23]": "both",
+        "tb.dut.operand[24]": "both",
+        "tb.dut.operand[25]": "both",
+        "tb.dut.operand[26]": "both",
+        "tb.dut.operand[27]": "both",
+        "tb.dut.operand[28]": "both",
+        "tb.dut.operand[29]": "both",
+        "tb.dut.operand[30]": "both",
+        "tb.dut.operand[31]": "both",
+        "tb.dut.step.B[1]": "both",
+        "tb.dut.step.B[2]": "both",
+        "tb.dut.step.B[3]": "both",
+        "tb.dut.step.B[4]": "both",
+        "tb.dut.step.B[5]": "both",
+        "tb.dut.step.B[6]": "both",
+        "tb.dut.step.B[7]": "both",
+        "tb.dut.step.B[8]": "both",
+        "tb.dut.step.B[9]": "both",
+        "tb.dut.step.B[10]": "both",
+        "tb.dut.step.B[11]": "both",
+        "tb.dut.step.B[12]": "both",
+        "tb.dut.step.B[13]": "both",
+        "tb.dut.step.B[14]": "both",
+        "tb.dut.step.B[15]": "both",
+        "tb.dut.step.B[16]": "both",
+        "tb.dut.step.B[17]": "both",
+        "tb.dut.step.B[18]": "both",
+        "tb.dut.step.B[19]": "both",
+        "tb.dut.step.B[20]": "both",
+        "tb.dut.step.B[21]": "both",
+        "tb.dut.step.B[22]": "both",
+        "tb.dut.step.B[23]": "both",
+        "tb.dut.step.B[24]": "both",
+        "tb.dut.step.B[25]": "both",
+        "tb.dut.step.B[26]": "both",
+        "tb.dut.step.B[27]": "both",
+        "tb.dut.step.B[28]": "both",
+        "tb.dut.step.B[29]": "both",
+        "tb.dut.step.B[30]": "both",
+        "tb.dut.step.B[31]": "both"
+      }
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 32,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 11785835121376967646,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 366,
+        "total": 391,
+        "percent": 93.61
+      },
+      "rising": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 862,
+        "total": 862,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 32,
+      "profile": "equal_budget_random",
+      "vectors": 1013,
+      "seed": 11785835121376967646,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 366,
+        "total": 391,
+        "percent": 93.61
+      },
+      "rising": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 862,
+        "total": 862,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "booth_multiplier",
+      "width": 32,
+      "profile": "closure",
+      "vectors": 1013,
+      "seed": 2866188886947601019,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 391,
+        "total": 391,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 431,
+        "total": 431,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 862,
+        "total": 862,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 8,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 10,
+        "total": 64,
+        "percent": 15.62
+      },
+      "rising": {
+        "hits": 18,
+        "total": 168,
+        "percent": 10.71
+      },
+      "falling": {
+        "hits": 5,
+        "total": 168,
+        "percent": 2.98
+      },
+      "native": {
+        "hits": 15,
+        "total": 52,
+        "percent": 28.85
+      },
+      "directional": {
+        "hits": 23,
+        "total": 336,
+        "percent": 6.85
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {
+        "tb.dut.a[0]": "fall",
+        "tb.dut.a[1]": "both",
+        "tb.dut.a[2]": "both",
+        "tb.dut.a[3]": "both",
+        "tb.dut.a[4]": "both",
+        "tb.dut.a[5]": "both",
+        "tb.dut.a[6]": "both",
+        "tb.dut.a[7]": "both",
+        "tb.dut.b[1]": "both",
+        "tb.dut.b[2]": "both",
+        "tb.dut.b[3]": "both",
+        "tb.dut.b[4]": "both",
+        "tb.dut.b[5]": "both",
+        "tb.dut.b[6]": "both",
+        "tb.dut.b[7]": "both",
+        "tb.dut.c[0]": "fall",
+        "tb.dut.c[1]": "both",
+        "tb.dut.c[2]": "both",
+        "tb.dut.c[3]": "both",
+        "tb.dut.c[4]": "both",
+        "tb.dut.c[5]": "both",
+        "tb.dut.c[6]": "both",
+        "tb.dut.c[7]": "both",
+        "tb.dut.sum[0]": "both",
+        "tb.dut.sum[1]": "both",
+        "tb.dut.sum[2]": "both",
+        "tb.dut.sum[3]": "both",
+        "tb.dut.sum[4]": "both",
+        "tb.dut.sum[5]": "both",
+        "tb.dut.sum[6]": "both",
+        "tb.dut.sum[7]": "both",
+        "tb.dut.carry[0]": "fall",
+        "tb.dut.carry[1]": "both",
+        "tb.dut.carry[2]": "both",
+        "tb.dut.carry[3]": "both",
+        "tb.dut.carry[4]": "both",
+        "tb.dut.carry[5]": "both",
+        "tb.dut.carry[6]": "both",
+        "tb.dut.carry[7]": "both",
+        "tb.dut.full_adder_gen[0].fa.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.u1.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.cin": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.b": "fall",
+        "tb.dut.full_adder_gen[0].fa.cout": "fall",
+        "tb.dut.full_adder_gen[0].fa.sum": "both",
+        "tb.dut.full_adder_gen[0].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[0].fa.s1": "fall",
+        "tb.dut.full_adder_gen[0].fa.u1.sum": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.c2": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.cout": "fall",
+        "tb.dut.full_adder_gen[1].fa.a": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[1].fa.b": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[1].fa.cin": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[1].fa.cout": "both",
+        "tb.dut.full_adder_gen[1].fa.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.s1": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[1].fa.c2": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[1].fa.c1": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.a": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[2].fa.b": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[2].fa.cin": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[2].fa.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.s1": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[2].fa.c2": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.c1": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.a": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[3].fa.b": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[3].fa.cin": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[3].fa.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.s1": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[3].fa.c2": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.c1": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.a": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[4].fa.b": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[4].fa.cin": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[4].fa.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.s1": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[4].fa.c2": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.c1": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.a": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[5].fa.b": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[5].fa.cin": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[5].fa.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.s1": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[5].fa.c2": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.c1": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.a": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[6].fa.b": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[6].fa.cin": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[6].fa.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.s1": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[6].fa.c2": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.c1": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.a": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[7].fa.b": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[7].fa.cin": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[7].fa.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.s1": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[7].fa.c2": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.c1": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.cout": "both"
+      }
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 8,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 16834690432891377234,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 64,
+        "total": 64,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 168,
+        "total": 168,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 168,
+        "total": 168,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 52,
+        "total": 52,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 8,
+      "profile": "equal_budget_random",
+      "vectors": 559,
+      "seed": 16834690432891377234,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 64,
+        "total": 64,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 168,
+        "total": 168,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 168,
+        "total": 168,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 52,
+        "total": 52,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 8,
+      "profile": "closure",
+      "vectors": 559,
+      "seed": 8491283227781724195,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 64,
+        "total": 64,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 168,
+        "total": 168,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 168,
+        "total": 168,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 52,
+        "total": 52,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 16,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 18,
+        "total": 128,
+        "percent": 14.06
+      },
+      "rising": {
+        "hits": 18,
+        "total": 336,
+        "percent": 5.36
+      },
+      "falling": {
+        "hits": 5,
+        "total": 336,
+        "percent": 1.49
+      },
+      "native": {
+        "hits": 15,
+        "total": 92,
+        "percent": 16.3
+      },
+      "directional": {
+        "hits": 23,
+        "total": 672,
+        "percent": 3.42
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {
+        "tb.dut.a[0]": "fall",
+        "tb.dut.a[1]": "both",
+        "tb.dut.a[2]": "both",
+        "tb.dut.a[3]": "both",
+        "tb.dut.a[4]": "both",
+        "tb.dut.a[5]": "both",
+        "tb.dut.a[6]": "both",
+        "tb.dut.a[7]": "both",
+        "tb.dut.a[8]": "both",
+        "tb.dut.a[9]": "both",
+        "tb.dut.a[10]": "both",
+        "tb.dut.a[11]": "both",
+        "tb.dut.a[12]": "both",
+        "tb.dut.a[13]": "both",
+        "tb.dut.a[14]": "both",
+        "tb.dut.a[15]": "both",
+        "tb.dut.b[1]": "both",
+        "tb.dut.b[2]": "both",
+        "tb.dut.b[3]": "both",
+        "tb.dut.b[4]": "both",
+        "tb.dut.b[5]": "both",
+        "tb.dut.b[6]": "both",
+        "tb.dut.b[7]": "both",
+        "tb.dut.b[8]": "both",
+        "tb.dut.b[9]": "both",
+        "tb.dut.b[10]": "both",
+        "tb.dut.b[11]": "both",
+        "tb.dut.b[12]": "both",
+        "tb.dut.b[13]": "both",
+        "tb.dut.b[14]": "both",
+        "tb.dut.b[15]": "both",
+        "tb.dut.c[0]": "fall",
+        "tb.dut.c[1]": "both",
+        "tb.dut.c[2]": "both",
+        "tb.dut.c[3]": "both",
+        "tb.dut.c[4]": "both",
+        "tb.dut.c[5]": "both",
+        "tb.dut.c[6]": "both",
+        "tb.dut.c[7]": "both",
+        "tb.dut.c[8]": "both",
+        "tb.dut.c[9]": "both",
+        "tb.dut.c[10]": "both",
+        "tb.dut.c[11]": "both",
+        "tb.dut.c[12]": "both",
+        "tb.dut.c[13]": "both",
+        "tb.dut.c[14]": "both",
+        "tb.dut.c[15]": "both",
+        "tb.dut.sum[0]": "both",
+        "tb.dut.sum[1]": "both",
+        "tb.dut.sum[2]": "both",
+        "tb.dut.sum[3]": "both",
+        "tb.dut.sum[4]": "both",
+        "tb.dut.sum[5]": "both",
+        "tb.dut.sum[6]": "both",
+        "tb.dut.sum[7]": "both",
+        "tb.dut.sum[8]": "both",
+        "tb.dut.sum[9]": "both",
+        "tb.dut.sum[10]": "both",
+        "tb.dut.sum[11]": "both",
+        "tb.dut.sum[12]": "both",
+        "tb.dut.sum[13]": "both",
+        "tb.dut.sum[14]": "both",
+        "tb.dut.sum[15]": "both",
+        "tb.dut.carry[0]": "fall",
+        "tb.dut.carry[1]": "both",
+        "tb.dut.carry[2]": "both",
+        "tb.dut.carry[3]": "both",
+        "tb.dut.carry[4]": "both",
+        "tb.dut.carry[5]": "both",
+        "tb.dut.carry[6]": "both",
+        "tb.dut.carry[7]": "both",
+        "tb.dut.carry[8]": "both",
+        "tb.dut.carry[9]": "both",
+        "tb.dut.carry[10]": "both",
+        "tb.dut.carry[11]": "both",
+        "tb.dut.carry[12]": "both",
+        "tb.dut.carry[13]": "both",
+        "tb.dut.carry[14]": "both",
+        "tb.dut.carry[15]": "both",
+        "tb.dut.full_adder_gen[0].fa.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.u1.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.cin": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.b": "fall",
+        "tb.dut.full_adder_gen[0].fa.cout": "fall",
+        "tb.dut.full_adder_gen[0].fa.sum": "both",
+        "tb.dut.full_adder_gen[0].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[0].fa.s1": "fall",
+        "tb.dut.full_adder_gen[0].fa.u1.sum": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.c2": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.cout": "fall",
+        "tb.dut.full_adder_gen[1].fa.a": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[1].fa.b": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[1].fa.cin": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[1].fa.cout": "both",
+        "tb.dut.full_adder_gen[1].fa.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.s1": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[1].fa.c2": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[1].fa.c1": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.a": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[2].fa.b": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[2].fa.cin": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[2].fa.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.s1": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[2].fa.c2": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.c1": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.a": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[3].fa.b": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[3].fa.cin": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[3].fa.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.s1": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[3].fa.c2": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.c1": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.a": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[4].fa.b": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[4].fa.cin": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[4].fa.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.s1": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[4].fa.c2": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.c1": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.a": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[5].fa.b": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[5].fa.cin": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[5].fa.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.s1": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[5].fa.c2": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.c1": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.a": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[6].fa.b": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[6].fa.cin": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[6].fa.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.s1": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[6].fa.c2": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.c1": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.a": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[7].fa.b": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[7].fa.cin": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[7].fa.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.s1": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[7].fa.c2": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.c1": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[8].fa.a": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[8].fa.b": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[8].fa.cin": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[8].fa.cout": "both",
+        "tb.dut.full_adder_gen[8].fa.sum": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[8].fa.s1": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[8].fa.c2": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[8].fa.c1": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[9].fa.a": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[9].fa.b": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[9].fa.cin": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[9].fa.cout": "both",
+        "tb.dut.full_adder_gen[9].fa.sum": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[9].fa.s1": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[9].fa.c2": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[9].fa.c1": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[10].fa.a": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[10].fa.b": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[10].fa.cin": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[10].fa.cout": "both",
+        "tb.dut.full_adder_gen[10].fa.sum": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[10].fa.s1": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[10].fa.c2": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[10].fa.c1": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[11].fa.a": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[11].fa.b": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[11].fa.cin": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[11].fa.cout": "both",
+        "tb.dut.full_adder_gen[11].fa.sum": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[11].fa.s1": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[11].fa.c2": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[11].fa.c1": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[12].fa.a": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[12].fa.b": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[12].fa.cin": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[12].fa.cout": "both",
+        "tb.dut.full_adder_gen[12].fa.sum": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[12].fa.s1": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[12].fa.c2": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[12].fa.c1": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[13].fa.a": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[13].fa.b": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[13].fa.cin": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[13].fa.cout": "both",
+        "tb.dut.full_adder_gen[13].fa.sum": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[13].fa.s1": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[13].fa.c2": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[13].fa.c1": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[14].fa.a": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[14].fa.b": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[14].fa.cin": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[14].fa.cout": "both",
+        "tb.dut.full_adder_gen[14].fa.sum": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[14].fa.s1": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[14].fa.c2": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[14].fa.c1": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[15].fa.a": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[15].fa.b": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[15].fa.cin": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[15].fa.cout": "both",
+        "tb.dut.full_adder_gen[15].fa.sum": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[15].fa.s1": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[15].fa.c2": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[15].fa.c1": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.cout": "both"
+      }
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 16,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 11139208519986184348,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 128,
+        "total": 128,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 92,
+        "total": 92,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 16,
+      "profile": "equal_budget_random",
+      "vectors": 591,
+      "seed": 11139208519986184348,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 128,
+        "total": 128,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 92,
+        "total": 92,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 16,
+      "profile": "closure",
+      "vectors": 591,
+      "seed": 5966075618203726308,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 128,
+        "total": 128,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 336,
+        "total": 336,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 92,
+        "total": 92,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 32,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 34,
+        "total": 256,
+        "percent": 13.28
+      },
+      "rising": {
+        "hits": 18,
+        "total": 672,
+        "percent": 2.68
+      },
+      "falling": {
+        "hits": 5,
+        "total": 672,
+        "percent": 0.74
+      },
+      "native": {
+        "hits": 15,
+        "total": 172,
+        "percent": 8.72
+      },
+      "directional": {
+        "hits": 23,
+        "total": 1344,
+        "percent": 1.71
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {
+        "tb.dut.a[0]": "fall",
+        "tb.dut.a[1]": "both",
+        "tb.dut.a[2]": "both",
+        "tb.dut.a[3]": "both",
+        "tb.dut.a[4]": "both",
+        "tb.dut.a[5]": "both",
+        "tb.dut.a[6]": "both",
+        "tb.dut.a[7]": "both",
+        "tb.dut.a[8]": "both",
+        "tb.dut.a[9]": "both",
+        "tb.dut.a[10]": "both",
+        "tb.dut.a[11]": "both",
+        "tb.dut.a[12]": "both",
+        "tb.dut.a[13]": "both",
+        "tb.dut.a[14]": "both",
+        "tb.dut.a[15]": "both",
+        "tb.dut.a[16]": "both",
+        "tb.dut.a[17]": "both",
+        "tb.dut.a[18]": "both",
+        "tb.dut.a[19]": "both",
+        "tb.dut.a[20]": "both",
+        "tb.dut.a[21]": "both",
+        "tb.dut.a[22]": "both",
+        "tb.dut.a[23]": "both",
+        "tb.dut.a[24]": "both",
+        "tb.dut.a[25]": "both",
+        "tb.dut.a[26]": "both",
+        "tb.dut.a[27]": "both",
+        "tb.dut.a[28]": "both",
+        "tb.dut.a[29]": "both",
+        "tb.dut.a[30]": "both",
+        "tb.dut.a[31]": "both",
+        "tb.dut.b[1]": "both",
+        "tb.dut.b[2]": "both",
+        "tb.dut.b[3]": "both",
+        "tb.dut.b[4]": "both",
+        "tb.dut.b[5]": "both",
+        "tb.dut.b[6]": "both",
+        "tb.dut.b[7]": "both",
+        "tb.dut.b[8]": "both",
+        "tb.dut.b[9]": "both",
+        "tb.dut.b[10]": "both",
+        "tb.dut.b[11]": "both",
+        "tb.dut.b[12]": "both",
+        "tb.dut.b[13]": "both",
+        "tb.dut.b[14]": "both",
+        "tb.dut.b[15]": "both",
+        "tb.dut.b[16]": "both",
+        "tb.dut.b[17]": "both",
+        "tb.dut.b[18]": "both",
+        "tb.dut.b[19]": "both",
+        "tb.dut.b[20]": "both",
+        "tb.dut.b[21]": "both",
+        "tb.dut.b[22]": "both",
+        "tb.dut.b[23]": "both",
+        "tb.dut.b[24]": "both",
+        "tb.dut.b[25]": "both",
+        "tb.dut.b[26]": "both",
+        "tb.dut.b[27]": "both",
+        "tb.dut.b[28]": "both",
+        "tb.dut.b[29]": "both",
+        "tb.dut.b[30]": "both",
+        "tb.dut.b[31]": "both",
+        "tb.dut.c[0]": "fall",
+        "tb.dut.c[1]": "both",
+        "tb.dut.c[2]": "both",
+        "tb.dut.c[3]": "both",
+        "tb.dut.c[4]": "both",
+        "tb.dut.c[5]": "both",
+        "tb.dut.c[6]": "both",
+        "tb.dut.c[7]": "both",
+        "tb.dut.c[8]": "both",
+        "tb.dut.c[9]": "both",
+        "tb.dut.c[10]": "both",
+        "tb.dut.c[11]": "both",
+        "tb.dut.c[12]": "both",
+        "tb.dut.c[13]": "both",
+        "tb.dut.c[14]": "both",
+        "tb.dut.c[15]": "both",
+        "tb.dut.c[16]": "both",
+        "tb.dut.c[17]": "both",
+        "tb.dut.c[18]": "both",
+        "tb.dut.c[19]": "both",
+        "tb.dut.c[20]": "both",
+        "tb.dut.c[21]": "both",
+        "tb.dut.c[22]": "both",
+        "tb.dut.c[23]": "both",
+        "tb.dut.c[24]": "both",
+        "tb.dut.c[25]": "both",
+        "tb.dut.c[26]": "both",
+        "tb.dut.c[27]": "both",
+        "tb.dut.c[28]": "both",
+        "tb.dut.c[29]": "both",
+        "tb.dut.c[30]": "both",
+        "tb.dut.c[31]": "both",
+        "tb.dut.sum[0]": "both",
+        "tb.dut.sum[1]": "both",
+        "tb.dut.sum[2]": "both",
+        "tb.dut.sum[3]": "both",
+        "tb.dut.sum[4]": "both",
+        "tb.dut.sum[5]": "both",
+        "tb.dut.sum[6]": "both",
+        "tb.dut.sum[7]": "both",
+        "tb.dut.sum[8]": "both",
+        "tb.dut.sum[9]": "both",
+        "tb.dut.sum[10]": "both",
+        "tb.dut.sum[11]": "both",
+        "tb.dut.sum[12]": "both",
+        "tb.dut.sum[13]": "both",
+        "tb.dut.sum[14]": "both",
+        "tb.dut.sum[15]": "both",
+        "tb.dut.sum[16]": "both",
+        "tb.dut.sum[17]": "both",
+        "tb.dut.sum[18]": "both",
+        "tb.dut.sum[19]": "both",
+        "tb.dut.sum[20]": "both",
+        "tb.dut.sum[21]": "both",
+        "tb.dut.sum[22]": "both",
+        "tb.dut.sum[23]": "both",
+        "tb.dut.sum[24]": "both",
+        "tb.dut.sum[25]": "both",
+        "tb.dut.sum[26]": "both",
+        "tb.dut.sum[27]": "both",
+        "tb.dut.sum[28]": "both",
+        "tb.dut.sum[29]": "both",
+        "tb.dut.sum[30]": "both",
+        "tb.dut.sum[31]": "both",
+        "tb.dut.carry[0]": "fall",
+        "tb.dut.carry[1]": "both",
+        "tb.dut.carry[2]": "both",
+        "tb.dut.carry[3]": "both",
+        "tb.dut.carry[4]": "both",
+        "tb.dut.carry[5]": "both",
+        "tb.dut.carry[6]": "both",
+        "tb.dut.carry[7]": "both",
+        "tb.dut.carry[8]": "both",
+        "tb.dut.carry[9]": "both",
+        "tb.dut.carry[10]": "both",
+        "tb.dut.carry[11]": "both",
+        "tb.dut.carry[12]": "both",
+        "tb.dut.carry[13]": "both",
+        "tb.dut.carry[14]": "both",
+        "tb.dut.carry[15]": "both",
+        "tb.dut.carry[16]": "both",
+        "tb.dut.carry[17]": "both",
+        "tb.dut.carry[18]": "both",
+        "tb.dut.carry[19]": "both",
+        "tb.dut.carry[20]": "both",
+        "tb.dut.carry[21]": "both",
+        "tb.dut.carry[22]": "both",
+        "tb.dut.carry[23]": "both",
+        "tb.dut.carry[24]": "both",
+        "tb.dut.carry[25]": "both",
+        "tb.dut.carry[26]": "both",
+        "tb.dut.carry[27]": "both",
+        "tb.dut.carry[28]": "both",
+        "tb.dut.carry[29]": "both",
+        "tb.dut.carry[30]": "both",
+        "tb.dut.carry[31]": "both",
+        "tb.dut.full_adder_gen[0].fa.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.u1.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.cin": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.b": "fall",
+        "tb.dut.full_adder_gen[0].fa.cout": "fall",
+        "tb.dut.full_adder_gen[0].fa.sum": "both",
+        "tb.dut.full_adder_gen[0].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[0].fa.s1": "fall",
+        "tb.dut.full_adder_gen[0].fa.u1.sum": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.a": "fall",
+        "tb.dut.full_adder_gen[0].fa.c2": "fall",
+        "tb.dut.full_adder_gen[0].fa.u2.cout": "fall",
+        "tb.dut.full_adder_gen[1].fa.a": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[1].fa.b": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[1].fa.cin": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[1].fa.cout": "both",
+        "tb.dut.full_adder_gen[1].fa.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.s1": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[1].fa.c2": "both",
+        "tb.dut.full_adder_gen[1].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[1].fa.c1": "both",
+        "tb.dut.full_adder_gen[1].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.a": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[2].fa.b": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[2].fa.cin": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[2].fa.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.s1": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[2].fa.c2": "both",
+        "tb.dut.full_adder_gen[2].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[2].fa.c1": "both",
+        "tb.dut.full_adder_gen[2].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.a": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[3].fa.b": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[3].fa.cin": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[3].fa.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.s1": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[3].fa.c2": "both",
+        "tb.dut.full_adder_gen[3].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[3].fa.c1": "both",
+        "tb.dut.full_adder_gen[3].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.a": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[4].fa.b": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[4].fa.cin": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[4].fa.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.s1": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[4].fa.c2": "both",
+        "tb.dut.full_adder_gen[4].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[4].fa.c1": "both",
+        "tb.dut.full_adder_gen[4].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.a": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[5].fa.b": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[5].fa.cin": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[5].fa.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.s1": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[5].fa.c2": "both",
+        "tb.dut.full_adder_gen[5].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[5].fa.c1": "both",
+        "tb.dut.full_adder_gen[5].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.a": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[6].fa.b": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[6].fa.cin": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[6].fa.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.s1": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[6].fa.c2": "both",
+        "tb.dut.full_adder_gen[6].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[6].fa.c1": "both",
+        "tb.dut.full_adder_gen[6].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.a": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[7].fa.b": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[7].fa.cin": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[7].fa.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.s1": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[7].fa.c2": "both",
+        "tb.dut.full_adder_gen[7].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[7].fa.c1": "both",
+        "tb.dut.full_adder_gen[7].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[8].fa.a": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[8].fa.b": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[8].fa.cin": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[8].fa.cout": "both",
+        "tb.dut.full_adder_gen[8].fa.sum": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[8].fa.s1": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[8].fa.c2": "both",
+        "tb.dut.full_adder_gen[8].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[8].fa.c1": "both",
+        "tb.dut.full_adder_gen[8].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[9].fa.a": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[9].fa.b": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[9].fa.cin": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[9].fa.cout": "both",
+        "tb.dut.full_adder_gen[9].fa.sum": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[9].fa.s1": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[9].fa.c2": "both",
+        "tb.dut.full_adder_gen[9].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[9].fa.c1": "both",
+        "tb.dut.full_adder_gen[9].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[10].fa.a": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[10].fa.b": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[10].fa.cin": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[10].fa.cout": "both",
+        "tb.dut.full_adder_gen[10].fa.sum": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[10].fa.s1": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[10].fa.c2": "both",
+        "tb.dut.full_adder_gen[10].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[10].fa.c1": "both",
+        "tb.dut.full_adder_gen[10].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[11].fa.a": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[11].fa.b": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[11].fa.cin": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[11].fa.cout": "both",
+        "tb.dut.full_adder_gen[11].fa.sum": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[11].fa.s1": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[11].fa.c2": "both",
+        "tb.dut.full_adder_gen[11].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[11].fa.c1": "both",
+        "tb.dut.full_adder_gen[11].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[12].fa.a": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[12].fa.b": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[12].fa.cin": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[12].fa.cout": "both",
+        "tb.dut.full_adder_gen[12].fa.sum": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[12].fa.s1": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[12].fa.c2": "both",
+        "tb.dut.full_adder_gen[12].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[12].fa.c1": "both",
+        "tb.dut.full_adder_gen[12].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[13].fa.a": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[13].fa.b": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[13].fa.cin": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[13].fa.cout": "both",
+        "tb.dut.full_adder_gen[13].fa.sum": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[13].fa.s1": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[13].fa.c2": "both",
+        "tb.dut.full_adder_gen[13].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[13].fa.c1": "both",
+        "tb.dut.full_adder_gen[13].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[14].fa.a": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[14].fa.b": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[14].fa.cin": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[14].fa.cout": "both",
+        "tb.dut.full_adder_gen[14].fa.sum": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[14].fa.s1": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[14].fa.c2": "both",
+        "tb.dut.full_adder_gen[14].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[14].fa.c1": "both",
+        "tb.dut.full_adder_gen[14].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[15].fa.a": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[15].fa.b": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[15].fa.cin": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[15].fa.cout": "both",
+        "tb.dut.full_adder_gen[15].fa.sum": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[15].fa.s1": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[15].fa.c2": "both",
+        "tb.dut.full_adder_gen[15].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[15].fa.c1": "both",
+        "tb.dut.full_adder_gen[15].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[16].fa.a": "both",
+        "tb.dut.full_adder_gen[16].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[16].fa.b": "both",
+        "tb.dut.full_adder_gen[16].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[16].fa.cin": "both",
+        "tb.dut.full_adder_gen[16].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[16].fa.cout": "both",
+        "tb.dut.full_adder_gen[16].fa.sum": "both",
+        "tb.dut.full_adder_gen[16].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[16].fa.s1": "both",
+        "tb.dut.full_adder_gen[16].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[16].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[16].fa.c2": "both",
+        "tb.dut.full_adder_gen[16].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[16].fa.c1": "both",
+        "tb.dut.full_adder_gen[16].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[17].fa.a": "both",
+        "tb.dut.full_adder_gen[17].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[17].fa.b": "both",
+        "tb.dut.full_adder_gen[17].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[17].fa.cin": "both",
+        "tb.dut.full_adder_gen[17].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[17].fa.cout": "both",
+        "tb.dut.full_adder_gen[17].fa.sum": "both",
+        "tb.dut.full_adder_gen[17].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[17].fa.s1": "both",
+        "tb.dut.full_adder_gen[17].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[17].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[17].fa.c2": "both",
+        "tb.dut.full_adder_gen[17].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[17].fa.c1": "both",
+        "tb.dut.full_adder_gen[17].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[18].fa.a": "both",
+        "tb.dut.full_adder_gen[18].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[18].fa.b": "both",
+        "tb.dut.full_adder_gen[18].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[18].fa.cin": "both",
+        "tb.dut.full_adder_gen[18].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[18].fa.cout": "both",
+        "tb.dut.full_adder_gen[18].fa.sum": "both",
+        "tb.dut.full_adder_gen[18].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[18].fa.s1": "both",
+        "tb.dut.full_adder_gen[18].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[18].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[18].fa.c2": "both",
+        "tb.dut.full_adder_gen[18].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[18].fa.c1": "both",
+        "tb.dut.full_adder_gen[18].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[19].fa.a": "both",
+        "tb.dut.full_adder_gen[19].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[19].fa.b": "both",
+        "tb.dut.full_adder_gen[19].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[19].fa.cin": "both",
+        "tb.dut.full_adder_gen[19].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[19].fa.cout": "both",
+        "tb.dut.full_adder_gen[19].fa.sum": "both",
+        "tb.dut.full_adder_gen[19].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[19].fa.s1": "both",
+        "tb.dut.full_adder_gen[19].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[19].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[19].fa.c2": "both",
+        "tb.dut.full_adder_gen[19].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[19].fa.c1": "both",
+        "tb.dut.full_adder_gen[19].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[20].fa.a": "both",
+        "tb.dut.full_adder_gen[20].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[20].fa.b": "both",
+        "tb.dut.full_adder_gen[20].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[20].fa.cin": "both",
+        "tb.dut.full_adder_gen[20].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[20].fa.cout": "both",
+        "tb.dut.full_adder_gen[20].fa.sum": "both",
+        "tb.dut.full_adder_gen[20].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[20].fa.s1": "both",
+        "tb.dut.full_adder_gen[20].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[20].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[20].fa.c2": "both",
+        "tb.dut.full_adder_gen[20].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[20].fa.c1": "both",
+        "tb.dut.full_adder_gen[20].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[21].fa.a": "both",
+        "tb.dut.full_adder_gen[21].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[21].fa.b": "both",
+        "tb.dut.full_adder_gen[21].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[21].fa.cin": "both",
+        "tb.dut.full_adder_gen[21].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[21].fa.cout": "both",
+        "tb.dut.full_adder_gen[21].fa.sum": "both",
+        "tb.dut.full_adder_gen[21].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[21].fa.s1": "both",
+        "tb.dut.full_adder_gen[21].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[21].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[21].fa.c2": "both",
+        "tb.dut.full_adder_gen[21].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[21].fa.c1": "both",
+        "tb.dut.full_adder_gen[21].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[22].fa.a": "both",
+        "tb.dut.full_adder_gen[22].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[22].fa.b": "both",
+        "tb.dut.full_adder_gen[22].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[22].fa.cin": "both",
+        "tb.dut.full_adder_gen[22].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[22].fa.cout": "both",
+        "tb.dut.full_adder_gen[22].fa.sum": "both",
+        "tb.dut.full_adder_gen[22].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[22].fa.s1": "both",
+        "tb.dut.full_adder_gen[22].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[22].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[22].fa.c2": "both",
+        "tb.dut.full_adder_gen[22].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[22].fa.c1": "both",
+        "tb.dut.full_adder_gen[22].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[23].fa.a": "both",
+        "tb.dut.full_adder_gen[23].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[23].fa.b": "both",
+        "tb.dut.full_adder_gen[23].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[23].fa.cin": "both",
+        "tb.dut.full_adder_gen[23].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[23].fa.cout": "both",
+        "tb.dut.full_adder_gen[23].fa.sum": "both",
+        "tb.dut.full_adder_gen[23].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[23].fa.s1": "both",
+        "tb.dut.full_adder_gen[23].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[23].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[23].fa.c2": "both",
+        "tb.dut.full_adder_gen[23].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[23].fa.c1": "both",
+        "tb.dut.full_adder_gen[23].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[24].fa.a": "both",
+        "tb.dut.full_adder_gen[24].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[24].fa.b": "both",
+        "tb.dut.full_adder_gen[24].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[24].fa.cin": "both",
+        "tb.dut.full_adder_gen[24].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[24].fa.cout": "both",
+        "tb.dut.full_adder_gen[24].fa.sum": "both",
+        "tb.dut.full_adder_gen[24].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[24].fa.s1": "both",
+        "tb.dut.full_adder_gen[24].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[24].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[24].fa.c2": "both",
+        "tb.dut.full_adder_gen[24].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[24].fa.c1": "both",
+        "tb.dut.full_adder_gen[24].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[25].fa.a": "both",
+        "tb.dut.full_adder_gen[25].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[25].fa.b": "both",
+        "tb.dut.full_adder_gen[25].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[25].fa.cin": "both",
+        "tb.dut.full_adder_gen[25].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[25].fa.cout": "both",
+        "tb.dut.full_adder_gen[25].fa.sum": "both",
+        "tb.dut.full_adder_gen[25].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[25].fa.s1": "both",
+        "tb.dut.full_adder_gen[25].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[25].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[25].fa.c2": "both",
+        "tb.dut.full_adder_gen[25].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[25].fa.c1": "both",
+        "tb.dut.full_adder_gen[25].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[26].fa.a": "both",
+        "tb.dut.full_adder_gen[26].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[26].fa.b": "both",
+        "tb.dut.full_adder_gen[26].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[26].fa.cin": "both",
+        "tb.dut.full_adder_gen[26].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[26].fa.cout": "both",
+        "tb.dut.full_adder_gen[26].fa.sum": "both",
+        "tb.dut.full_adder_gen[26].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[26].fa.s1": "both",
+        "tb.dut.full_adder_gen[26].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[26].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[26].fa.c2": "both",
+        "tb.dut.full_adder_gen[26].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[26].fa.c1": "both",
+        "tb.dut.full_adder_gen[26].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[27].fa.a": "both",
+        "tb.dut.full_adder_gen[27].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[27].fa.b": "both",
+        "tb.dut.full_adder_gen[27].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[27].fa.cin": "both",
+        "tb.dut.full_adder_gen[27].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[27].fa.cout": "both",
+        "tb.dut.full_adder_gen[27].fa.sum": "both",
+        "tb.dut.full_adder_gen[27].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[27].fa.s1": "both",
+        "tb.dut.full_adder_gen[27].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[27].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[27].fa.c2": "both",
+        "tb.dut.full_adder_gen[27].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[27].fa.c1": "both",
+        "tb.dut.full_adder_gen[27].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[28].fa.a": "both",
+        "tb.dut.full_adder_gen[28].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[28].fa.b": "both",
+        "tb.dut.full_adder_gen[28].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[28].fa.cin": "both",
+        "tb.dut.full_adder_gen[28].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[28].fa.cout": "both",
+        "tb.dut.full_adder_gen[28].fa.sum": "both",
+        "tb.dut.full_adder_gen[28].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[28].fa.s1": "both",
+        "tb.dut.full_adder_gen[28].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[28].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[28].fa.c2": "both",
+        "tb.dut.full_adder_gen[28].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[28].fa.c1": "both",
+        "tb.dut.full_adder_gen[28].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[29].fa.a": "both",
+        "tb.dut.full_adder_gen[29].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[29].fa.b": "both",
+        "tb.dut.full_adder_gen[29].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[29].fa.cin": "both",
+        "tb.dut.full_adder_gen[29].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[29].fa.cout": "both",
+        "tb.dut.full_adder_gen[29].fa.sum": "both",
+        "tb.dut.full_adder_gen[29].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[29].fa.s1": "both",
+        "tb.dut.full_adder_gen[29].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[29].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[29].fa.c2": "both",
+        "tb.dut.full_adder_gen[29].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[29].fa.c1": "both",
+        "tb.dut.full_adder_gen[29].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[30].fa.a": "both",
+        "tb.dut.full_adder_gen[30].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[30].fa.b": "both",
+        "tb.dut.full_adder_gen[30].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[30].fa.cin": "both",
+        "tb.dut.full_adder_gen[30].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[30].fa.cout": "both",
+        "tb.dut.full_adder_gen[30].fa.sum": "both",
+        "tb.dut.full_adder_gen[30].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[30].fa.s1": "both",
+        "tb.dut.full_adder_gen[30].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[30].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[30].fa.c2": "both",
+        "tb.dut.full_adder_gen[30].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[30].fa.c1": "both",
+        "tb.dut.full_adder_gen[30].fa.u1.cout": "both",
+        "tb.dut.full_adder_gen[31].fa.a": "both",
+        "tb.dut.full_adder_gen[31].fa.u1.a": "both",
+        "tb.dut.full_adder_gen[31].fa.b": "both",
+        "tb.dut.full_adder_gen[31].fa.u1.b": "both",
+        "tb.dut.full_adder_gen[31].fa.cin": "both",
+        "tb.dut.full_adder_gen[31].fa.u2.b": "both",
+        "tb.dut.full_adder_gen[31].fa.cout": "both",
+        "tb.dut.full_adder_gen[31].fa.sum": "both",
+        "tb.dut.full_adder_gen[31].fa.u2.sum": "both",
+        "tb.dut.full_adder_gen[31].fa.s1": "both",
+        "tb.dut.full_adder_gen[31].fa.u1.sum": "both",
+        "tb.dut.full_adder_gen[31].fa.u2.a": "both",
+        "tb.dut.full_adder_gen[31].fa.c2": "both",
+        "tb.dut.full_adder_gen[31].fa.u2.cout": "both",
+        "tb.dut.full_adder_gen[31].fa.c1": "both",
+        "tb.dut.full_adder_gen[31].fa.u1.cout": "both"
+      }
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 32,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 12724213880626918051,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 256,
+        "total": 256,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 172,
+        "total": 172,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 1344,
+        "total": 1344,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 32,
+      "profile": "equal_budget_random",
+      "vectors": 655,
+      "seed": 12724213880626918051,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 256,
+        "total": 256,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 172,
+        "total": 172,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 1344,
+        "total": 1344,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "carry_save_adder",
+      "width": 32,
+      "profile": "closure",
+      "vectors": 655,
+      "seed": 1333831520565005632,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 256,
+        "total": 256,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 672,
+        "total": 672,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 172,
+        "total": 172,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 1344,
+        "total": 1344,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "csa_16bit",
+      "width": 16,
+      "profile": "smoke",
+      "vectors": 3,
+      "seed": null,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 34,
+        "total": 128,
+        "percent": 26.56
+      },
+      "rising": {
+        "hits": 293,
+        "total": 483,
+        "percent": 60.66
+      },
+      "falling": {
+        "hits": 16,
+        "total": 483,
+        "percent": 3.31
+      },
+      "native": {
+        "hits": 44,
+        "total": 89,
+        "percent": 49.44
+      },
+      "directional": {
+        "hits": 309,
+        "total": 966,
+        "percent": 31.99
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {
+        "tb.dut.D": "fall",
+        "tb.dut.csa_inst0.b": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.b": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.u1.b": "fall",
+        "tb.dut.M[0]": "fall",
+        "tb.dut.M[1]": "both",
+        "tb.dut.M[2]": "both",
+        "tb.dut.M[3]": "both",
+        "tb.dut.M[4]": "both",
+        "tb.dut.M[5]": "both",
+        "tb.dut.M[6]": "both",
+        "tb.dut.M[7]": "both",
+        "tb.dut.M[8]": "both",
+        "tb.dut.M[9]": "both",
+        "tb.dut.M[10]": "both",
+        "tb.dut.M[11]": "both",
+        "tb.dut.M[12]": "both",
+        "tb.dut.M[13]": "both",
+        "tb.dut.M[14]": "both",
+        "tb.dut.M[15]": "both",
+        "tb.dut.T[1]": "both",
+        "tb.dut.T[2]": "both",
+        "tb.dut.T[3]": "both",
+        "tb.dut.T[4]": "both",
+        "tb.dut.T[5]": "both",
+        "tb.dut.T[6]": "both",
+        "tb.dut.T[7]": "both",
+        "tb.dut.T[8]": "both",
+        "tb.dut.T[9]": "both",
+        "tb.dut.T[10]": "both",
+        "tb.dut.T[11]": "both",
+        "tb.dut.T[12]": "both",
+        "tb.dut.T[13]": "both",
+        "tb.dut.T[14]": "both",
+        "tb.dut.T[15]": "both",
+        "tb.dut.ctrl": "fall",
+        "tb.dut.csa_gen[1].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[1].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[2].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[2].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[3].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[3].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[4].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[4].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[5].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[5].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[6].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[6].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[7].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[7].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[8].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[8].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[9].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[9].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[10].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[10].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[11].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[11].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[12].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[12].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[13].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[13].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[14].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[14].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_gen[15].csa_inst.ctrl": "fall",
+        "tb.dut.csa_gen[15].csa_inst.xor2_inst0.i1": "fall",
+        "tb.dut.csa_inst0.cin": "fall",
+        "tb.dut.csa_inst0.ctrl": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_inst0.xor2_inst0.i1": "fall",
+        "tb.dut.temp[0]": "fall",
+        "tb.dut.temp[1]": "fall",
+        "tb.dut.temp[2]": "fall",
+        "tb.dut.temp[3]": "fall",
+        "tb.dut.temp[4]": "fall",
+        "tb.dut.temp[5]": "fall",
+        "tb.dut.temp[6]": "fall",
+        "tb.dut.temp[7]": "fall",
+        "tb.dut.temp[8]": "fall",
+        "tb.dut.temp[9]": "fall",
+        "tb.dut.temp[10]": "fall",
+        "tb.dut.temp[11]": "fall",
+        "tb.dut.temp[12]": "fall",
+        "tb.dut.temp[13]": "fall",
+        "tb.dut.temp[14]": "fall",
+        "tb.dut.temp[15]": "fall",
+        "tb.dut.R[2]": "both",
+        "tb.dut.R[3]": "both",
+        "tb.dut.R[4]": "both",
+        "tb.dut.R[5]": "both",
+        "tb.dut.R[6]": "both",
+        "tb.dut.R[7]": "both",
+        "tb.dut.R[8]": "both",
+        "tb.dut.R[9]": "both",
+        "tb.dut.R[10]": "both",
+        "tb.dut.R[11]": "both",
+        "tb.dut.R[12]": "both",
+        "tb.dut.R[13]": "both",
+        "tb.dut.R[14]": "both",
+        "tb.dut.R[15]": "both",
+        "tb.dut.Q": "fall",
+        "tb.dut.csa_gen[1].csa_inst.a": "both",
+        "tb.dut.csa_gen[1].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[1].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[1].csa_inst.j": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[1].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[1].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[1].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[2].csa_inst.a": "both",
+        "tb.dut.csa_gen[2].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[2].csa_inst.b": "both",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[2].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[2].csa_inst.o": "both",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[2].csa_inst.j": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[2].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[2].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[2].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[3].csa_inst.a": "both",
+        "tb.dut.csa_gen[3].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[3].csa_inst.b": "both",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[3].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[3].csa_inst.o": "both",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[3].csa_inst.j": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[3].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[3].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[3].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[4].csa_inst.a": "both",
+        "tb.dut.csa_gen[4].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[4].csa_inst.b": "both",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[4].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[4].csa_inst.o": "both",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[4].csa_inst.j": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[4].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[4].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[4].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[5].csa_inst.a": "both",
+        "tb.dut.csa_gen[5].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[5].csa_inst.b": "both",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[5].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[5].csa_inst.o": "both",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[5].csa_inst.j": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[5].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[5].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[5].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[6].csa_inst.a": "both",
+        "tb.dut.csa_gen[6].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[6].csa_inst.b": "both",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[6].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[6].csa_inst.o": "both",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[6].csa_inst.j": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[6].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[6].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[6].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[7].csa_inst.a": "both",
+        "tb.dut.csa_gen[7].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[7].csa_inst.b": "both",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[7].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[7].csa_inst.o": "both",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[7].csa_inst.j": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[7].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[7].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[7].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[8].csa_inst.a": "both",
+        "tb.dut.csa_gen[8].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[8].csa_inst.b": "both",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[8].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[8].csa_inst.o": "both",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[8].csa_inst.j": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[8].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[8].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[8].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[9].csa_inst.a": "both",
+        "tb.dut.csa_gen[9].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[9].csa_inst.b": "both",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[9].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[9].csa_inst.o": "both",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[9].csa_inst.j": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[9].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[9].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[9].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[10].csa_inst.a": "both",
+        "tb.dut.csa_gen[10].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[10].csa_inst.b": "both",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[10].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[10].csa_inst.o": "both",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[10].csa_inst.j": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[10].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[10].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[10].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[11].csa_inst.a": "both",
+        "tb.dut.csa_gen[11].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[11].csa_inst.b": "both",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[11].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[11].csa_inst.o": "both",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[11].csa_inst.j": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[11].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[11].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[11].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[12].csa_inst.a": "both",
+        "tb.dut.csa_gen[12].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[12].csa_inst.b": "both",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[12].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[12].csa_inst.o": "both",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[12].csa_inst.j": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[12].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[12].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[12].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[13].csa_inst.a": "both",
+        "tb.dut.csa_gen[13].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[13].csa_inst.b": "both",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[13].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[13].csa_inst.o": "both",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[13].csa_inst.j": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[13].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[13].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[13].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[14].csa_inst.a": "both",
+        "tb.dut.csa_gen[14].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[14].csa_inst.b": "both",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[14].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[14].csa_inst.o": "both",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[14].csa_inst.j": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[14].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[14].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[14].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_gen[15].csa_inst.a": "both",
+        "tb.dut.csa_gen[15].csa_inst.xor2_inst0.i0": "both",
+        "tb.dut.csa_gen[15].csa_inst.b": "both",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.b": "both",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u1.b": "both",
+        "tb.dut.csa_gen[15].csa_inst.cin": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.cin": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u2.b": "fall",
+        "tb.dut.csa_gen[15].csa_inst.o": "both",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.sum": "both",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u2.sum": "both",
+        "tb.dut.csa_gen[15].csa_inst.j": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.a": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u1.a": "fall",
+        "tb.dut.csa_gen[15].csa_inst.xor2_inst0.o": "fall",
+        "tb.dut.csa_gen[15].csa_inst.cout": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.c1": "both",
+        "tb.dut.csa_gen[15].csa_inst.full_adder_inst0.u1.cout": "both",
+        "tb.dut.csa_inst0.a": "fall",
+        "tb.dut.csa_inst0.xor2_inst0.i0": "fall",
+        "tb.dut.csa_inst0.cout": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.cout": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.s1": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.u1.sum": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.u2.a": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.c2": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.u2.cout": "fall",
+        "tb.dut.csa_inst0.full_adder_inst0.c1": "both",
+        "tb.dut.csa_inst0.full_adder_inst0.u1.cout": "both"
+      }
+    },
+    {
+      "top": "csa_16bit",
+      "width": 16,
+      "profile": "random_64",
+      "vectors": 64,
+      "seed": 13361754833491832380,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 128,
+        "total": 128,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 483,
+        "total": 483,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 483,
+        "total": 483,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 89,
+        "total": 89,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 966,
+        "total": 966,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "csa_16bit",
+      "width": 16,
+      "profile": "equal_budget_random",
+      "vectors": 591,
+      "seed": 13361754833491832380,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 128,
+        "total": 128,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 483,
+        "total": 483,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 483,
+        "total": 483,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 89,
+        "total": 89,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 966,
+        "total": 966,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    },
+    {
+      "top": "csa_16bit",
+      "width": 16,
+      "profile": "closure",
+      "vectors": 591,
+      "seed": 14568401984377296236,
+      "mismatches": {
+        "iverilog": 0,
+        "verilator": 0
+      },
+      "unreachable_or_constant_bits": {},
+      "vcd_parity": true,
+      "functional": {
+        "hits": 128,
+        "total": 128,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 483,
+        "total": 483,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 483,
+        "total": 483,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 89,
+        "total": 89,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 966,
+        "total": 966,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 0,
+        "total": 0,
+        "percent": null
+      },
+      "missing": {}
+    }
+  ],
+  "totals": [
+    {
+      "top": "Total",
+      "width": "-",
+      "profile": "smoke",
+      "vectors": 30,
+      "vcd_parity": true,
+      "mismatches": {
+        "verilator": 0,
+        "iverilog": 0
+      },
+      "functional": {
+        "hits": 247,
+        "total": 2109,
+        "percent": 11.71
+      },
+      "rising": {
+        "hits": 920,
+        "total": 2742,
+        "percent": 33.55
+      },
+      "falling": {
+        "hits": 595,
+        "total": 2742,
+        "percent": 21.7
+      },
+      "directional": {
+        "hits": 1515,
+        "total": 5484,
+        "percent": 27.63
+      },
+      "native": {
+        "hits": 665,
+        "total": 1488,
+        "percent": 44.69
+      },
+      "lines": {
+        "hits": 39,
+        "total": 69,
+        "percent": 56.52
+      }
+    },
+    {
+      "top": "Total",
+      "width": "-",
+      "profile": "random_64",
+      "vectors": 640,
+      "vcd_parity": true,
+      "mismatches": {
+        "verilator": 0,
+        "iverilog": 0
+      },
+      "functional": {
+        "hits": 1435,
+        "total": 2109,
+        "percent": 68.04
+      },
+      "rising": {
+        "hits": 2695,
+        "total": 2742,
+        "percent": 98.29
+      },
+      "falling": {
+        "hits": 2695,
+        "total": 2742,
+        "percent": 98.29
+      },
+      "directional": {
+        "hits": 5390,
+        "total": 5484,
+        "percent": 98.29
+      },
+      "native": {
+        "hits": 1441,
+        "total": 1488,
+        "percent": 96.84
+      },
+      "lines": {
+        "hits": 67,
+        "total": 69,
+        "percent": 97.1
+      }
+    },
+    {
+      "top": "Total",
+      "width": "-",
+      "profile": "equal_budget_random",
+      "vectors": 22879,
+      "vcd_parity": true,
+      "mismatches": {
+        "verilator": 0,
+        "iverilog": 0
+      },
+      "functional": {
+        "hits": 2035,
+        "total": 2109,
+        "percent": 96.49
+      },
+      "rising": {
+        "hits": 2742,
+        "total": 2742,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 2742,
+        "total": 2742,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 5484,
+        "total": 5484,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 1488,
+        "total": 1488,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 69,
+        "total": 69,
+        "percent": 100.0
+      }
+    },
+    {
+      "top": "Total",
+      "width": "-",
+      "profile": "closure",
+      "vectors": 22879,
+      "vcd_parity": true,
+      "mismatches": {
+        "verilator": 0,
+        "iverilog": 0
+      },
+      "functional": {
+        "hits": 2109,
+        "total": 2109,
+        "percent": 100.0
+      },
+      "rising": {
+        "hits": 2742,
+        "total": 2742,
+        "percent": 100.0
+      },
+      "falling": {
+        "hits": 2742,
+        "total": 2742,
+        "percent": 100.0
+      },
+      "directional": {
+        "hits": 5484,
+        "total": 5484,
+        "percent": 100.0
+      },
+      "native": {
+        "hits": 1488,
+        "total": 1488,
+        "percent": 100.0
+      },
+      "lines": {
+        "hits": 69,
+        "total": 69,
+        "percent": 100.0
+      }
+    }
+  ]
+}

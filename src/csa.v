@@ -8,7 +8,7 @@ module csa (
     output wire cout       // out carry-out
 );
 
-    wire t;
+    wire j;
 
     xor2 xor2_inst0 (
         .i0(a),
